@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T02:29:10Z",
+  "generated_at": "2026-12-22T04:03:57Z",
   "capabilities": {
     "mode": "static-snapshot",
     "write": false,
@@ -8,17 +8,16 @@
   },
   "market_context": {
     "benchmark_trend": "DOWN",
-    "growth_trend": "DOWN",
-    "benchmark_close": NaN,
-    "benchmark_sma50": NaN,
-    "growth_close": NaN,
-    "growth_sma50": NaN,
-    "vix_close": 17.389999389648438,
-    "vix_sma20": 22.9229998588562,
-    "risk_mode": "RISK_OFF",
+    "growth_trend": "UP",
+    "benchmark_close": 731.47998046875,
+    "benchmark_sma50": 738.7431994628906,
+    "growth_close": 677.989990234375,
+    "growth_sma50": 675.5121899414063,
+    "vix_close": 17.0,
+    "vix_sma20": 22.44199981689453,
+    "risk_mode": "MIXED",
     "warnings": [
-      "SPY below 50-day trend",
-      "QQQ below 50-day trend"
+      "SPY below 50-day trend"
     ]
   },
   "architecture": {
@@ -33,23 +32,23 @@
     "short_count": 1,
     "neutral_count": 1,
     "high_confidence_count": 0,
-    "avg_confidence": 0.5282,
+    "avg_confidence": 0.5234,
     "open_positions": 0,
     "total_unrealized_pnl": 0,
     "total_realized_pnl": 0,
     "positions_requiring_action": 0,
-    "generated_at": "2026-12-19T02:29:10Z"
+    "generated_at": "2026-12-22T04:03:57Z"
   },
   "study_watchlist": [
     {
       "ticker": "NFLX",
       "direction": "neutral",
-      "confidence_score": 0.5187,
+      "confidence_score": 0.5139,
       "risk_reward": null,
       "reliability_label": "Low reliability",
-      "regime": "RISK_OFF",
-      "close": 60.47999954223633,
-      "trend": "DOWN",
+      "regime": "MIXED",
+      "close": 63.06999969482422,
+      "trend": "UP",
       "warning_flags": [
         "low-confidence",
         "stand-aside"
@@ -59,16 +58,15 @@
     {
       "ticker": "SAP",
       "direction": "short",
-      "confidence_score": 0.5378,
-      "risk_reward": 0.2532,
+      "confidence_score": 0.533,
+      "risk_reward": 0.5404,
       "reliability_label": "Low reliability",
-      "regime": "RISK_OFF",
-      "close": 196.02999877929688,
+      "regime": "MIXED",
+      "close": 201.14999389648438,
       "trend": "DOWN",
       "warning_flags": [
         "weak-risk-reward",
-        "low-volume",
-        "overextended"
+        "low-volume"
       ],
       "strategy_name": "stand-aside"
     }
@@ -77,21 +75,21 @@
     {
       "prediction_id": "signal:SAP:adaptive-swing-v2",
       "ticker": "SAP",
-      "session_date": "2026-07-15",
+      "session_date": "2026-07-17",
       "direction": "short",
-      "entry_low": 196.03,
-      "entry_high": 197.5412,
-      "stop_loss": 218.11,
-      "confidence_score": 0.5378,
-      "risk_reward": 0.2532,
+      "entry_low": 201.15,
+      "entry_high": 202.6185,
+      "stop_loss": 214.25,
+      "confidence_score": 0.533,
+      "risk_reward": 0.5404,
       "holding_horizon_days": 8,
-      "regime": "RISK_OFF",
+      "regime": "MIXED",
       "reliability_label": "Low reliability",
       "rationale": {
         "summary": "Short bias driven by structure, regime alignment, ATR framing, and ticker-specific calibration.",
         "target_reason": "Targets combine ATR, support-resistance structure, and per-ticker model error correction.",
-        "regime": "RISK_OFF",
-        "setup_name": "trend-continuation",
+        "regime": "MIXED",
+        "setup_name": "trend-pullback",
         "reliability": "Low reliability",
         "profile_metrics": {
           "long_win_rate": 0.5,
@@ -103,19 +101,13 @@
       },
       "warning_flags": [
         "weak-risk-reward",
-        "low-volume",
-        "overextended"
+        "low-volume"
       ],
       "top_factors": [
         {
           "name": "Trend",
           "contribution": 2.0,
           "detail": "Primary trend is down with weak short-term structure."
-        },
-        {
-          "name": "Regime",
-          "contribution": 0.95,
-          "detail": "Risk-off backdrop supports defensive shorts."
         },
         {
           "name": "ADX",
@@ -128,69 +120,74 @@
           "detail": "Momentum is weak without being deeply oversold."
         },
         {
-          "name": "Extension",
-          "contribution": -0.6,
-          "detail": "Price is extended below EMA21 in ATR terms."
+          "name": "Relative strength",
+          "contribution": 0.55,
+          "detail": "Ticker lagged SPY over one month."
+        },
+        {
+          "name": "Volume",
+          "contribution": -0.45,
+          "detail": "Participation is light."
         }
       ],
       "profile_version": "adaptive-v2",
       "strategy_id": "adaptive-swing-v2",
       "signal_id": "signal:SAP:adaptive-swing-v2",
-      "generated_at": "2026-12-19T02:29:10Z",
+      "generated_at": "2026-12-22T04:03:57Z",
       "setup_name": "stand-aside",
       "setup_quality": "balanced",
       "strategy_name": "stand-aside",
-      "entry_reference_price": 196.03,
+      "entry_reference_price": 201.15,
       "targets": [
         {
           "kind": "target_1",
-          "price": 190.44,
-          "probability": 0.5378,
-          "distance_atr": 0.028516043462735313,
+          "price": 194.0705,
+          "probability": 0.533,
+          "distance_atr": 0.03519512801391994,
           "rationale": "Short bias driven by structure, regime alignment, ATR framing, and ticker-specific calibration.",
           "scope": "original",
           "version": 1,
-          "reference_price": 196.03
+          "reference_price": 201.15
         },
         {
           "kind": "target_2",
-          "price": 185.4028,
-          "probability": 0.5378,
-          "distance_atr": 0.05421211039126658,
+          "price": 190.1646,
+          "probability": 0.533,
+          "distance_atr": 0.05461297539149887,
           "rationale": "Short bias driven by structure, regime alignment, ATR framing, and ticker-specific calibration.",
           "scope": "original",
           "version": 1,
-          "reference_price": 196.03
+          "reference_price": 201.15
         },
         {
           "kind": "probabilistic_target",
-          "price": 190.7545,
-          "probability": 0.5378,
-          "distance_atr": 0.0269116971892057,
+          "price": 196.0235,
+          "probability": 0.533,
+          "distance_atr": 0.025485955754412093,
           "rationale": "Short bias driven by structure, regime alignment, ATR framing, and ticker-specific calibration.",
           "scope": "original",
           "version": 1,
-          "reference_price": 196.03
+          "reference_price": 201.15
         }
       ]
     },
     {
       "prediction_id": "signal:NFLX:adaptive-swing-v2",
       "ticker": "NFLX",
-      "session_date": "2026-07-15",
+      "session_date": "2026-07-17",
       "direction": "neutral",
       "entry_low": null,
       "entry_high": null,
       "stop_loss": null,
-      "confidence_score": 0.5187,
+      "confidence_score": 0.5139,
       "risk_reward": null,
       "holding_horizon_days": 11,
-      "regime": "RISK_OFF",
+      "regime": "MIXED",
       "reliability_label": "Low reliability",
       "rationale": {
         "summary": "Neutral posture because structure and ticker calibration do not show enough edge.",
         "target_reason": "Targets combine ATR, support-resistance structure, and per-ticker model error correction.",
-        "regime": "RISK_OFF",
+        "regime": "MIXED",
         "setup_name": "stand-aside",
         "reliability": "Low reliability",
         "profile_metrics": {
@@ -208,24 +205,34 @@
       "top_factors": [
         {
           "name": "Trend",
-          "contribution": -1.15,
-          "detail": "Primary trend does not support a fresh long."
+          "contribution": 2.0,
+          "detail": "Primary trend is up with price above the 50-day trend filter."
         },
         {
-          "name": "Regime",
-          "contribution": -0.75,
-          "detail": "Risk-off backdrop penalizes fresh longs."
+          "name": "RSI",
+          "contribution": 0.6,
+          "detail": "Momentum is constructive without being overstretched."
         },
         {
           "name": "Relative strength",
           "contribution": 0.55,
           "detail": "Ticker outperformed SPY over one month."
+        },
+        {
+          "name": "Structure",
+          "contribution": -0.55,
+          "detail": "Price is close to nearby resistance."
+        },
+        {
+          "name": "Regime",
+          "contribution": 0.15,
+          "detail": "Regime adds only modest support."
         }
       ],
       "profile_version": "adaptive-v2",
       "strategy_id": "adaptive-swing-v2",
       "signal_id": "signal:NFLX:adaptive-swing-v2",
-      "generated_at": "2026-12-19T02:29:10Z",
+      "generated_at": "2026-12-22T04:03:57Z",
       "setup_name": "stand-aside",
       "setup_quality": "balanced",
       "strategy_name": "stand-aside",
@@ -340,12 +347,12 @@
       "summary": {
         "ticker": "NFLX",
         "direction": "neutral",
-        "confidence_score": 0.5187,
+        "confidence_score": 0.5139,
         "risk_reward": null,
         "reliability_label": "Low reliability",
-        "regime": "RISK_OFF",
-        "close": 60.47999954223633,
-        "trend": "DOWN",
+        "regime": "MIXED",
+        "close": 63.06999969482422,
+        "trend": "UP",
         "warning_flags": [
           "low-confidence",
           "stand-aside"
@@ -355,20 +362,20 @@
       "latest_prediction": {
         "prediction_id": "signal:NFLX:adaptive-swing-v2",
         "ticker": "NFLX",
-        "session_date": "2026-07-15",
+        "session_date": "2026-07-17",
         "direction": "neutral",
         "entry_low": null,
         "entry_high": null,
         "stop_loss": null,
-        "confidence_score": 0.5187,
+        "confidence_score": 0.5139,
         "risk_reward": null,
         "holding_horizon_days": 11,
-        "regime": "RISK_OFF",
+        "regime": "MIXED",
         "reliability_label": "Low reliability",
         "rationale": {
           "summary": "Neutral posture because structure and ticker calibration do not show enough edge.",
           "target_reason": "Targets combine ATR, support-resistance structure, and per-ticker model error correction.",
-          "regime": "RISK_OFF",
+          "regime": "MIXED",
           "setup_name": "stand-aside",
           "reliability": "Low reliability",
           "profile_metrics": {
@@ -386,24 +393,34 @@
         "top_factors": [
           {
             "name": "Trend",
-            "contribution": -1.15,
-            "detail": "Primary trend does not support a fresh long."
+            "contribution": 2.0,
+            "detail": "Primary trend is up with price above the 50-day trend filter."
           },
           {
-            "name": "Regime",
-            "contribution": -0.75,
-            "detail": "Risk-off backdrop penalizes fresh longs."
+            "name": "RSI",
+            "contribution": 0.6,
+            "detail": "Momentum is constructive without being overstretched."
           },
           {
             "name": "Relative strength",
             "contribution": 0.55,
             "detail": "Ticker outperformed SPY over one month."
+          },
+          {
+            "name": "Structure",
+            "contribution": -0.55,
+            "detail": "Price is close to nearby resistance."
+          },
+          {
+            "name": "Regime",
+            "contribution": 0.15,
+            "detail": "Regime adds only modest support."
           }
         ],
         "profile_version": "adaptive-v2",
         "strategy_id": "adaptive-swing-v2",
         "signal_id": "signal:NFLX:adaptive-swing-v2",
-        "generated_at": "2026-12-19T02:29:10Z",
+        "generated_at": "2026-12-22T04:03:57Z",
         "setup_name": "stand-aside",
         "setup_quality": "balanced",
         "strategy_name": "stand-aside",
@@ -413,20 +430,20 @@
       "latest_signal": {
         "prediction_id": "signal:NFLX:adaptive-swing-v2",
         "ticker": "NFLX",
-        "session_date": "2026-07-15",
+        "session_date": "2026-07-17",
         "direction": "neutral",
         "entry_low": null,
         "entry_high": null,
         "stop_loss": null,
-        "confidence_score": 0.5187,
+        "confidence_score": 0.5139,
         "risk_reward": null,
         "holding_horizon_days": 11,
-        "regime": "RISK_OFF",
+        "regime": "MIXED",
         "reliability_label": "Low reliability",
         "rationale": {
           "summary": "Neutral posture because structure and ticker calibration do not show enough edge.",
           "target_reason": "Targets combine ATR, support-resistance structure, and per-ticker model error correction.",
-          "regime": "RISK_OFF",
+          "regime": "MIXED",
           "setup_name": "stand-aside",
           "reliability": "Low reliability",
           "profile_metrics": {
@@ -444,24 +461,34 @@
         "top_factors": [
           {
             "name": "Trend",
-            "contribution": -1.15,
-            "detail": "Primary trend does not support a fresh long."
+            "contribution": 2.0,
+            "detail": "Primary trend is up with price above the 50-day trend filter."
           },
           {
-            "name": "Regime",
-            "contribution": -0.75,
-            "detail": "Risk-off backdrop penalizes fresh longs."
+            "name": "RSI",
+            "contribution": 0.6,
+            "detail": "Momentum is constructive without being overstretched."
           },
           {
             "name": "Relative strength",
             "contribution": 0.55,
             "detail": "Ticker outperformed SPY over one month."
+          },
+          {
+            "name": "Structure",
+            "contribution": -0.55,
+            "detail": "Price is close to nearby resistance."
+          },
+          {
+            "name": "Regime",
+            "contribution": 0.15,
+            "detail": "Regime adds only modest support."
           }
         ],
         "profile_version": "adaptive-v2",
         "strategy_id": "adaptive-swing-v2",
         "signal_id": "signal:NFLX:adaptive-swing-v2",
-        "generated_at": "2026-12-19T02:29:10Z",
+        "generated_at": "2026-12-22T04:03:57Z",
         "setup_name": "stand-aside",
         "setup_quality": "balanced",
         "strategy_name": "stand-aside",
@@ -482,12 +509,12 @@
         "optional_target_3": null,
         "probabilistic_target": null,
         "risk_reward": null,
-        "confidence_score": 0.5187,
+        "confidence_score": 0.5139,
         "holding_horizon_days": 11,
         "rationale": {
           "summary": "Neutral posture because structure and ticker calibration do not show enough edge.",
           "target_reason": "Targets combine ATR, support-resistance structure, and per-ticker model error correction.",
-          "regime": "RISK_OFF",
+          "regime": "MIXED",
           "setup_name": "stand-aside",
           "reliability": "Low reliability",
           "profile_metrics": {
@@ -502,7 +529,7 @@
           "low-confidence",
           "stand-aside"
         ],
-        "generated_at": "2026-12-19T02:29:10Z",
+        "generated_at": "2026-12-22T04:03:57Z",
         "version_tag": "adaptive-v2",
         "ticker_symbol": "NFLX"
       },
@@ -512,9 +539,9 @@
         "closed_signal_count": 109,
         "long_win_rate": 0.5,
         "short_win_rate": 0.5,
-        "volatility_rolling": 0.32526742864215047,
-        "atr_rolling": 1.9979302128838161,
-        "recent_drawdown": -0.17557253218312796,
+        "volatility_rolling": 0.30298898912079314,
+        "atr_rolling": 1.9895928167952392,
+        "recent_drawdown": -0.13138687281827788,
         "mean_target_error": 0.0,
         "mean_mae": 0.0,
         "mean_mfe": 0.0,
@@ -522,64 +549,36 @@
         "avg_days_to_stop": null,
         "long_effectiveness": 0.5,
         "short_effectiveness": 0.5,
-        "dominant_regime": "RISK_OFF",
+        "dominant_regime": "MIXED",
         "confidence_floor": 0.52992,
         "target_aggression": 0.99744,
         "target_shrink_factor": 1.0,
         "reliability_score": 0.484,
         "insufficient_data": false,
         "trend_persistence": 0.2,
-        "gap_behavior": 0.17776902914945936,
+        "gap_behavior": 0.18031946182693925,
         "setup_win_rate": 0.0,
         "target_overshoot_rate": 0.0,
         "target_undershoot_rate": 0.0,
         "confidence_calibration_error": 0.050000000000000044,
         "regime_distribution": {
-          "RISK_OFF": 1.0
+          "MIXED": 1.0
         }
       },
       "snapshots": [
-        {
-          "session_date": "2026-06-30",
-          "open": 73.58999633789062,
-          "high": 73.75,
-          "low": 71.0,
-          "close": 71.4000015258789,
-          "atr": 2.476723566516175,
-          "adx": 39.410511859140726,
-          "rsi": 27.469496799122354,
-          "support": 70.86000061035156,
-          "resistance": 87.2300033569336,
-          "trend": "DOWN",
-          "market_regime": "RISK_OFF"
-        },
-        {
-          "session_date": "2026-07-01",
-          "open": 72.58999633789062,
-          "high": 74.36000061035156,
-          "low": 72.33000183105469,
-          "close": 74.19000244140625,
-          "atr": 2.5112432463702095,
-          "adx": 39.611503029343666,
-          "rsi": 37.52005920969305,
-          "support": 70.86000061035156,
-          "resistance": 85.9800033569336,
-          "trend": "DOWN",
-          "market_regime": "RISK_OFF"
-        },
         {
           "session_date": "2026-07-02",
           "open": 75.08999633789062,
           "high": 78.44000244140625,
           "low": 74.91000366210938,
           "close": 77.6500015258789,
-          "atr": 2.635440157343766,
-          "adx": 37.68618372722807,
-          "rsi": 47.277235844369095,
+          "atr": 2.635440157343756,
+          "adx": 37.686183727170366,
+          "rsi": 47.27723584436785,
           "support": 70.86000061035156,
           "resistance": 83.69999694824219,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-06",
@@ -587,13 +586,13 @@
           "high": 77.83999633789062,
           "low": 75.70999908447266,
           "close": 76.0199966430664,
-          "atr": 2.599337092777638,
-          "adx": 35.89838723240645,
-          "rsi": 43.80651364397032,
+          "atr": 2.599337092777628,
+          "adx": 35.89838723235298,
+          "rsi": 43.80651364396908,
           "support": 70.86000061035156,
           "resistance": 83.69999694824219,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-07",
@@ -601,13 +600,13 @@
           "high": 78.19000244140625,
           "low": 76.0999984741211,
           "close": 76.18000030517578,
-          "atr": 2.5686705717463667,
-          "adx": 34.07522493215493,
-          "rsi": 44.23924871526658,
+          "atr": 2.5686705717463574,
+          "adx": 34.0752249321054,
+          "rsi": 44.23924871526536,
           "support": 70.86000061035156,
           "resistance": 83.08000183105469,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-08",
@@ -615,13 +614,13 @@
           "high": 76.63999938964844,
           "low": 74.88999938964844,
           "close": 75.58999633789062,
-          "atr": 2.510194102335912,
-          "adx": 32.83138906621947,
-          "rsi": 42.92653024693515,
+          "atr": 2.510194102335903,
+          "adx": 32.831389066173564,
+          "rsi": 42.92653024693395,
           "support": 70.86000061035156,
           "resistance": 83.08000183105469,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-09",
@@ -629,13 +628,13 @@
           "high": 75.55000305175781,
           "low": 74.0199966430664,
           "close": 75.47000122070312,
-          "atr": 2.44303735894222,
-          "adx": 31.983091422214322,
-          "rsi": 42.64934536004125,
+          "atr": 2.443037358942211,
+          "adx": 31.98309142217175,
+          "rsi": 42.649345360040044,
           "support": 70.86000061035156,
           "resistance": 82.75,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-10",
@@ -643,13 +642,13 @@
           "high": 75.69999694824219,
           "low": 72.51000213623047,
           "close": 73.37000274658203,
-          "atr": 2.4963914627328982,
-          "adx": 31.691340345875734,
-          "rsi": 38.02212449785243,
+          "atr": 2.4963914627328903,
+          "adx": 31.691340345836227,
+          "rsi": 38.02212449785126,
           "support": 70.86000061035156,
           "resistance": 82.75,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-13",
@@ -657,13 +656,13 @@
           "high": 75.44999694824219,
           "low": 73.70999908447266,
           "close": 73.83000183105469,
-          "atr": 2.4666488012277026,
-          "adx": 31.42042863213276,
-          "rsi": 39.5687741056116,
+          "atr": 2.466648801227695,
+          "adx": 31.4204286320961,
+          "rsi": 39.568774105610494,
           "support": 70.86000061035156,
           "resistance": 82.0999984741211,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-14",
@@ -671,13 +670,13 @@
           "high": 74.01000213623047,
           "low": 72.27999877929688,
           "close": 73.52999877929688,
-          "atr": 2.414031269492409,
-          "adx": 31.622018118103053,
-          "rsi": 38.88719655977969,
+          "atr": 2.4140312694924018,
+          "adx": 31.622018118069008,
+          "rsi": 38.887196559778594,
           "support": 70.86000061035156,
           "resistance": 82.0,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-15",
@@ -685,13 +684,13 @@
           "high": 75.05999755859375,
           "low": 73.12999725341797,
           "close": 73.68000030517578,
-          "atr": 2.379457629184078,
-          "adx": 31.185454528136443,
-          "rsi": 39.448813275994475,
+          "atr": 2.379457629184072,
+          "adx": 31.18545452810486,
+          "rsi": 39.4488132759934,
           "support": 70.86000061035156,
           "resistance": 81.93000030517578,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-16",
@@ -699,13 +698,13 @@
           "high": 74.68000030517578,
           "low": 72.94000244140625,
           "close": 74.3499984741211,
-          "atr": 2.333781931654468,
-          "adx": 30.846676200835713,
-          "rsi": 42.01216011080214,
+          "atr": 2.3337819316544617,
+          "adx": 30.84667620080641,
+          "rsi": 42.01216011080116,
           "support": 70.86000061035156,
           "resistance": 81.93000030517578,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-17",
@@ -713,13 +712,13 @@
           "high": 69.48999786376953,
           "low": 65.08000183105469,
           "close": 68.94999694824219,
-          "atr": 2.829225839612463,
-          "adx": 32.41316689326482,
-          "rsi": 30.72315869232844,
+          "atr": 2.829225839612458,
+          "adx": 32.41316689323757,
+          "rsi": 30.723158692327573,
           "support": 70.86000061035156,
           "resistance": 78.44999694824219,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-20",
@@ -727,13 +726,13 @@
           "high": 68.37999725341797,
           "low": 66.69000244140625,
           "close": 67.5999984741211,
-          "atr": 2.7885664586998544,
-          "adx": 33.867765393377574,
-          "rsi": 28.650459911307237,
+          "atr": 2.7885664586998495,
+          "adx": 33.86776539335222,
+          "rsi": 28.6504599113064,
           "support": 65.08000183105469,
           "resistance": 78.44000244140625,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-21",
@@ -741,13 +740,13 @@
           "high": 68.75,
           "low": 66.7300033569336,
           "close": 68.66999816894531,
-          "atr": 2.7336686147260365,
-          "adx": 35.00925377749447,
-          "rsi": 32.535374722101395,
+          "atr": 2.733668614726032,
+          "adx": 35.009253777470896,
+          "rsi": 32.535374722100656,
           "support": 65.08000183105469,
           "resistance": 78.44000244140625,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-22",
@@ -755,13 +754,13 @@
           "high": 70.56999969482422,
           "low": 68.3499984741211,
           "close": 68.52999877929688,
-          "atr": 2.6969780865815425,
-          "adx": 35.08242616168301,
-          "rsi": 32.287658728180304,
+          "atr": 2.6969780865815385,
+          "adx": 35.08242616166111,
+          "rsi": 32.287658728179565,
           "support": 65.08000183105469,
           "resistance": 78.44000244140625,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-23",
@@ -769,13 +768,13 @@
           "high": 69.36000061035156,
           "low": 67.66999816894531,
           "close": 68.88999938964844,
-          "atr": 2.6250512547833074,
-          "adx": 35.31379879468256,
-          "rsi": 33.68584884492381,
+          "atr": 2.625051254783304,
+          "adx": 35.31379879466222,
+          "rsi": 33.6858488449231,
           "support": 65.08000183105469,
           "resistance": 78.44000244140625,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-24",
@@ -783,13 +782,13 @@
           "high": 70.68000030517578,
           "low": 67.97000122070312,
           "close": 70.08999633789062,
-          "atr": 2.631118956903975,
-          "adx": 34.841268709181854,
-          "rsi": 38.26211949005457,
+          "atr": 2.631118956903972,
+          "adx": 34.841268709162975,
+          "rsi": 38.262119490053955,
           "support": 65.08000183105469,
           "resistance": 78.44000244140625,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-27",
@@ -797,13 +796,13 @@
           "high": 71.6500015258789,
           "low": 69.86000061035156,
           "close": 70.4000015258789,
-          "atr": 2.5710390968056442,
-          "adx": 33.92277453379646,
-          "rsi": 39.42509805370075,
+          "atr": 2.5710390968056416,
+          "adx": 33.922774533778956,
+          "rsi": 39.42509805370017,
           "support": 65.08000183105469,
           "resistance": 78.44000244140625,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-28",
@@ -811,13 +810,13 @@
           "high": 73.76000213623047,
           "low": 71.2300033569336,
           "close": 72.38999938964844,
-          "atr": 2.627393490630353,
-          "adx": 32.12077982927698,
-          "rsi": 46.4044778500332,
+          "atr": 2.62739349063035,
+          "adx": 32.120779829260755,
+          "rsi": 46.404477850032734,
           "support": 65.08000183105469,
           "resistance": 78.44000244140625,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-29",
@@ -825,13 +824,13 @@
           "high": 73.73999786376953,
           "low": 71.75,
           "close": 73.62999725341797,
-          "atr": 2.5818652315688655,
-          "adx": 30.447499032223167,
-          "rsi": 50.250944425183974,
+          "atr": 2.5818652315688633,
+          "adx": 30.44749903220814,
+          "rsi": 50.250944425183576,
           "support": 65.08000183105469,
           "resistance": 78.44000244140625,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-30",
@@ -839,13 +838,13 @@
           "high": 73.31999969482422,
           "low": 70.55000305175781,
           "close": 73.16999816894531,
-          "atr": 2.617445872289672,
-          "adx": 29.330905319306925,
-          "rsi": 48.850320352544436,
+          "atr": 2.6174458722896703,
+          "adx": 29.330905319293,
+          "rsi": 48.85032035254404,
           "support": 65.08000183105469,
           "resistance": 78.44000244140625,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-31",
@@ -853,13 +852,13 @@
           "high": 72.75,
           "low": 71.11000061035156,
           "close": 71.70999908447266,
-          "atr": 2.5776281355971062,
-          "adx": 28.294068300170412,
-          "rsi": 44.6011538272438,
+          "atr": 2.577628135597105,
+          "adx": 28.29406830015751,
+          "rsi": 44.60115382724341,
           "support": 65.08000183105469,
           "resistance": 78.44000244140625,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-03",
@@ -867,13 +866,13 @@
           "high": 73.94999694824219,
           "low": 72.18000030517578,
           "close": 73.33000183105469,
-          "atr": 2.553511687609422,
-          "adx": 26.739720633453373,
-          "rsi": 49.81717441744019,
+          "atr": 2.5535116876094213,
+          "adx": 26.73972063344143,
+          "rsi": 49.81717441743987,
           "support": 65.08000183105469,
           "resistance": 78.19000244140625,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-04",
@@ -881,13 +880,13 @@
           "high": 73.75,
           "low": 72.30000305175781,
           "close": 73.56999969482422,
-          "atr": 2.4746892062260484,
-          "adx": 25.296397800073265,
-          "rsi": 50.55984245286066,
+          "atr": 2.474689206226047,
+          "adx": 25.296397800062206,
+          "rsi": 50.55984245286036,
           "support": 65.08000183105469,
           "resistance": 78.19000244140625,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-05",
@@ -895,13 +894,13 @@
           "high": 75.30000305175781,
           "low": 73.16000366210938,
           "close": 74.19999694824219,
-          "atr": 2.450782790756219,
-          "adx": 23.764936152129906,
-          "rsi": 52.54518684030972,
+          "atr": 2.4507827907562176,
+          "adx": 23.764936152119592,
+          "rsi": 52.54518684030943,
           "support": 65.08000183105469,
           "resistance": 76.63999938964844,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-06",
@@ -909,13 +908,13 @@
           "high": 75.20999908447266,
           "low": 73.0999984741211,
           "close": 73.69000244140625,
-          "atr": 2.4264412064416008,
-          "adx": 22.31282624066335,
-          "rsi": 50.767903138841085,
+          "atr": 2.426441206441599,
+          "adx": 22.312826240653727,
+          "rsi": 50.7679031388408,
           "support": 65.08000183105469,
           "resistance": 75.69999694824219,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-07",
@@ -923,13 +922,13 @@
           "high": 74.5,
           "low": 73.08000183105469,
           "close": 74.13999938964844,
-          "atr": 2.3545524180490083,
-          "adx": 20.953717430802783,
-          "rsi": 52.30097349709173,
+          "atr": 2.3545524180490074,
+          "adx": 20.9537174307938,
+          "rsi": 52.30097349709147,
           "support": 65.08000183105469,
           "resistance": 75.69999694824219,
           "trend": "LATERAL",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-10",
@@ -937,13 +936,13 @@
           "high": 76.31999969482422,
           "low": 73.56999969482422,
           "close": 76.29000091552734,
-          "atr": 2.3827986739026508,
-          "adx": 20.55189871082306,
-          "rsi": 58.88808928911314,
+          "atr": 2.3827986739026494,
+          "adx": 20.55189871081467,
+          "rsi": 58.88808928911295,
           "support": 65.08000183105469,
           "resistance": 75.44999694824219,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-11",
@@ -951,13 +950,13 @@
           "high": 76.9000015258789,
           "low": 74.4800033569336,
           "close": 74.79000091552734,
-          "atr": 2.3854557806914123,
-          "adx": 20.426648932551643,
-          "rsi": 53.352339819422895,
+          "atr": 2.385455780691411,
+          "adx": 20.4266489325438,
+          "rsi": 53.3523398194227,
           "support": 65.08000183105469,
           "resistance": 76.31999969482422,
           "trend": "LATERAL",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-12",
@@ -965,13 +964,13 @@
           "high": 74.66999816894531,
           "low": 73.56999969482422,
           "close": 74.20999908447266,
-          "atr": 2.3022090264065347,
-          "adx": 19.760789713718758,
-          "rsi": 51.34255647712625,
+          "atr": 2.3022090264065334,
+          "adx": 19.760789713711432,
+          "rsi": 51.34255647712605,
           "support": 65.08000183105469,
           "resistance": 76.9000015258789,
           "trend": "LATERAL",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-13",
@@ -979,13 +978,13 @@
           "high": 78.4000015258789,
           "low": 75.44000244140625,
           "close": 78.23999786376953,
-          "atr": 2.4370514131922287,
-          "adx": 20.554156666329618,
-          "rsi": 62.041964173767475,
+          "atr": 2.437051413192227,
+          "adx": 20.554156666322772,
+          "rsi": 62.04196417376735,
           "support": 65.08000183105469,
           "resistance": 76.9000015258789,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-14",
@@ -993,13 +992,13 @@
           "high": 78.7300033569336,
           "low": 77.76000213623047,
           "close": 78.16000366210938,
-          "atr": 2.332262113728721,
-          "adx": 21.393282982608756,
-          "rsi": 61.75169720016845,
+          "atr": 2.33226211372872,
+          "adx": 21.393282982602354,
+          "rsi": 61.75169720016832,
           "support": 65.08000183105469,
           "resistance": 78.4000015258789,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-17",
@@ -1007,13 +1006,13 @@
           "high": 78.52999877929688,
           "low": 75.47000122070312,
           "close": 76.0199966430664,
-          "atr": 2.3842432169333665,
-          "adx": 20.904167086167572,
-          "rsi": 54.41691271242562,
+          "atr": 2.3842432169333647,
+          "adx": 20.9041670861616,
+          "rsi": 54.416912712425486,
           "support": 66.69000244140625,
           "resistance": 78.7300033569336,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-18",
@@ -1021,13 +1020,13 @@
           "high": 79.0999984741211,
           "low": 76.33999633789062,
           "close": 77.7699966430664,
-          "atr": 2.433940260799175,
-          "adx": 20.661953754207996,
-          "rsi": 58.73352791464392,
+          "atr": 2.4339402607991736,
+          "adx": 20.661953754202422,
+          "rsi": 58.733527914643815,
           "support": 66.7300033569336,
           "resistance": 78.7300033569336,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-19",
@@ -1035,13 +1034,13 @@
           "high": 81.16000366210938,
           "low": 78.0999984741211,
           "close": 80.22000122070312,
-          "atr": 2.502230743530874,
-          "adx": 21.138558980643523,
-          "rsi": 63.88925145255182,
+          "atr": 2.5022307435308733,
+          "adx": 21.138558980638315,
+          "rsi": 63.88925145255173,
           "support": 67.66999816894531,
           "resistance": 79.0999984741211,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-20",
@@ -1049,13 +1048,13 @@
           "high": 81.08000183105469,
           "low": 79.58999633789062,
           "close": 80.13999938964844,
-          "atr": 2.429928939933245,
-          "adx": 21.58112097661937,
-          "rsi": 63.60978228389783,
+          "atr": 2.429928939933244,
+          "adx": 21.5811209766145,
+          "rsi": 63.609782283897744,
           "support": 67.66999816894531,
           "resistance": 81.16000366210938,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-21",
@@ -1063,13 +1062,13 @@
           "high": 80.48999786376953,
           "low": 79.16999816894531,
           "close": 79.58999633789062,
-          "atr": 2.3506482795683143,
-          "adx": 21.743019192825454,
-          "rsi": 61.614346281043844,
+          "atr": 2.3506482795683135,
+          "adx": 21.743019192820903,
+          "rsi": 61.61434628104375,
           "support": 67.97000122070312,
           "resistance": 81.16000366210938,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-24",
@@ -1077,13 +1076,13 @@
           "high": 80.62000274658203,
           "low": 79.0199966430664,
           "close": 80.01000213623047,
-          "atr": 2.2970309812788363,
-          "adx": 21.801156537536226,
-          "rsi": 62.57972070659676,
+          "atr": 2.297030981278836,
+          "adx": 21.801156537531973,
+          "rsi": 62.57972070659668,
           "support": 69.86000061035156,
           "resistance": 81.16000366210938,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-25",
@@ -1092,12 +1091,12 @@
           "low": 79.4000015258789,
           "close": 82.2300033569336,
           "atr": 2.3515285939441872,
-          "adx": 22.524558579559816,
-          "rsi": 67.26581469954994,
+          "adx": 22.524558579555837,
+          "rsi": 67.26581469954988,
           "support": 70.55000305175781,
           "resistance": 81.16000366210938,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-26",
@@ -1106,12 +1105,12 @@
           "low": 81.30000305175781,
           "close": 81.45999908447266,
           "atr": 2.2635619170329955,
-          "adx": 23.196289047153147,
-          "rsi": 64.25995310160204,
+          "adx": 23.196289047149424,
+          "rsi": 64.25995310160198,
           "support": 70.55000305175781,
           "resistance": 82.45999908447266,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-27",
@@ -1120,12 +1119,12 @@
           "low": 79.27999877929688,
           "close": 79.83999633789062,
           "atr": 2.2575932304717656,
-          "adx": 22.561916934160827,
-          "rsi": 58.351992840441696,
+          "adx": 22.561916934157352,
+          "rsi": 58.35199284044163,
           "support": 70.55000305175781,
           "resistance": 82.45999908447266,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-28",
@@ -1134,12 +1133,12 @@
           "low": 79.94999694824219,
           "close": 81.72000122070312,
           "atr": 2.2756224380259584,
-          "adx": 22.454477735823044,
-          "rsi": 62.64422161072302,
+          "adx": 22.454477735819797,
+          "rsi": 62.64422161072297,
           "support": 71.11000061035156,
           "resistance": 82.45999908447266,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-31",
@@ -1148,12 +1147,12 @@
           "low": 80.6500015258789,
           "close": 81.05000305175781,
           "atr": 2.190220966099439,
-          "adx": 22.354712765937958,
-          "rsi": 60.26068397112055,
+          "adx": 22.354712765934924,
+          "rsi": 60.26068397112049,
           "support": 72.18000030517578,
           "resistance": 82.45999908447266,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-01",
@@ -1162,12 +1161,12 @@
           "low": 79.5999984741211,
           "close": 80.80999755859375,
           "atr": 2.214490809899256,
-          "adx": 21.622622956753435,
-          "rsi": 59.38896004331449,
+          "adx": 21.622622956750604,
+          "rsi": 59.388960043314434,
           "support": 72.30000305175781,
           "resistance": 82.45999908447266,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-02",
@@ -1176,12 +1175,12 @@
           "low": 80.30000305175781,
           "close": 82.7300033569336,
           "atr": 2.2577414445367534,
-          "adx": 21.381319538748592,
-          "rsi": 63.889314168243445,
+          "adx": 21.381319538745945,
+          "rsi": 63.889314168243395,
           "support": 73.08000183105469,
           "resistance": 82.45999908447266,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-03",
@@ -1190,12 +1189,12 @@
           "low": 81.62999725341797,
           "close": 82.66999816894531,
           "atr": 2.23718857140578,
-          "adx": 21.362721927474606,
-          "rsi": 63.65191183967283,
+          "adx": 21.36272192747213,
+          "rsi": 63.65191183967278,
           "support": 73.08000183105469,
           "resistance": 83.12000274658203,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-04",
@@ -1204,12 +1203,12 @@
           "low": 78.2300033569336,
           "close": 78.25,
           "atr": 2.395960750910557,
-          "adx": 20.158879909696232,
-          "rsi": 49.161007355474375,
+          "adx": 20.15887990969394,
+          "rsi": 49.161007355474325,
           "support": 73.08000183105469,
           "resistance": 83.5999984741211,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-08",
@@ -1218,12 +1217,12 @@
           "low": 75.91999816894531,
           "close": 76.7699966430664,
           "atr": 2.3912493994922803,
-          "adx": 19.955486490277824,
-          "rsi": 45.431381404892505,
+          "adx": 19.9554864902757,
+          "rsi": 45.431381404892456,
           "support": 73.56999969482422,
           "resistance": 83.5999984741211,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-09",
@@ -1232,12 +1231,12 @@
           "low": 75.87000274658203,
           "close": 76.02999877929688,
           "atr": 2.28473114927743,
-          "adx": 19.785020191450062,
-          "rsi": 43.64832715343092,
+          "adx": 19.785020191448094,
+          "rsi": 43.64832715343086,
           "support": 73.56999969482422,
           "resistance": 83.5999984741211,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-10",
@@ -1246,12 +1245,12 @@
           "low": 75.02999877929688,
           "close": 76.01000213623047,
           "atr": 2.2122506580762518,
-          "adx": 19.940897574219807,
-          "rsi": 43.59853145959948,
+          "adx": 19.94089757421798,
+          "rsi": 43.59853145959942,
           "support": 73.56999969482422,
           "resistance": 83.5999984741211,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-11",
@@ -1260,12 +1259,12 @@
           "low": 76.1500015258789,
           "close": 77.4000015258789,
           "atr": 2.165661150970359,
-          "adx": 19.389271801797467,
-          "rsi": 48.03631696674017,
+          "adx": 19.38927180179578,
+          "rsi": 48.03631696674014,
           "support": 75.02999877929688,
           "resistance": 83.5999984741211,
           "trend": "LATERAL",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-14",
@@ -1274,12 +1273,12 @@
           "low": 78.48999786376953,
           "close": 80.31999969482422,
           "atr": 2.2695421485572975,
-          "adx": 18.650747165984875,
-          "rsi": 55.888345907906036,
+          "adx": 18.6507471659833,
+          "rsi": 55.88834590790601,
           "support": 75.02999877929688,
           "resistance": 83.5999984741211,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-15",
@@ -1288,12 +1287,12 @@
           "low": 77.45999908447266,
           "close": 77.9000015258789,
           "atr": 2.3117177529711737,
-          "adx": 17.517594766190147,
-          "rsi": 49.2466929351749,
+          "adx": 17.517594766188683,
+          "rsi": 49.24669293517488,
           "support": 75.02999877929688,
           "resistance": 83.5999984741211,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-16",
@@ -1302,12 +1301,12 @@
           "low": 76.30999755859375,
           "close": 76.41000366210938,
           "atr": 2.260166768279315,
-          "adx": 16.541570755336146,
-          "rsi": 45.6496342931988,
+          "adx": 16.541570755334792,
+          "rsi": 45.64963429319877,
           "support": 75.02999877929688,
           "resistance": 83.5999984741211,
           "trend": "LATERAL",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-17",
@@ -1316,12 +1315,12 @@
           "low": 75.30000305175781,
           "close": 75.30999755859375,
           "atr": 2.21729743002471,
-          "adx": 16.03070165011227,
-          "rsi": 43.144178289040745,
+          "adx": 16.030701650111016,
+          "rsi": 43.14417828904072,
           "support": 75.02999877929688,
           "resistance": 83.5999984741211,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-18",
@@ -1330,12 +1329,12 @@
           "low": 70.11000061035156,
           "close": 71.79000091552734,
           "atr": 2.4303473956116726,
-          "adx": 17.120296737602576,
-          "rsi": 36.28185997984413,
+          "adx": 17.120296737601414,
+          "rsi": 36.28185997984409,
           "support": 75.02999877929688,
           "resistance": 83.5999984741211,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-21",
@@ -1344,12 +1343,12 @@
           "low": 71.79000091552734,
           "close": 73.36000061035156,
           "atr": 2.405322712429031,
-          "adx": 17.480166574272694,
-          "rsi": 40.80437743265045,
+          "adx": 17.480166574271614,
+          "rsi": 40.80437743265043,
           "support": 70.11000061035156,
           "resistance": 83.5999984741211,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-22",
@@ -1358,12 +1357,12 @@
           "low": 71.58000183105469,
           "close": 72.16000366210938,
           "atr": 2.3892282547680845,
-          "adx": 17.87238526553127,
-          "rsi": 38.552057993425514,
+          "adx": 17.872385265530273,
+          "rsi": 38.552057993425485,
           "support": 70.11000061035156,
           "resistance": 83.5999984741211,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-23",
@@ -1372,12 +1371,12 @@
           "low": 71.06999969482422,
           "close": 71.36000061035156,
           "atr": 2.311426454553065,
-          "adx": 18.38284352827385,
-          "rsi": 37.08249449749575,
+          "adx": 18.38284352827292,
+          "rsi": 37.08249449749572,
           "support": 70.11000061035156,
           "resistance": 83.5999984741211,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-24",
@@ -1386,12 +1385,12 @@
           "low": 71.20999908447266,
           "close": 71.72000122070312,
           "atr": 2.2056104100174667,
-          "adx": 18.856840486534814,
-          "rsi": 38.22368736291571,
+          "adx": 18.85684048653395,
+          "rsi": 38.22368736291568,
           "support": 70.11000061035156,
           "resistance": 83.5999984741211,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-25",
@@ -1400,12 +1399,12 @@
           "low": 70.9800033569336,
           "close": 71.1500015258789,
           "atr": 2.109494879370293,
-          "adx": 19.370420322044676,
-          "rsi": 37.07699185020178,
+          "adx": 19.370420322043874,
+          "rsi": 37.07699185020174,
           "support": 70.11000061035156,
           "resistance": 83.5999984741211,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-28",
@@ -1414,12 +1413,12 @@
           "low": 68.87999725341797,
           "close": 69.2300033569336,
           "atr": 2.1566741217339103,
-          "adx": 20.47492479680314,
-          "rsi": 33.43810867920476,
+          "adx": 20.474924796802394,
+          "rsi": 33.438108679204745,
           "support": 70.11000061035156,
           "resistance": 83.5999984741211,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-29",
@@ -1428,12 +1427,12 @@
           "low": 70.1500015258789,
           "close": 70.30000305175781,
           "atr": 2.1547686311399143,
-          "adx": 21.500536094793144,
-          "rsi": 37.14065898111431,
+          "adx": 21.500536094792448,
+          "rsi": 37.14065898111429,
           "support": 68.87999725341797,
           "resistance": 83.5999984741211,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-30",
@@ -1442,12 +1441,12 @@
           "low": 69.51000213623047,
           "close": 69.58000183105469,
           "atr": 2.0572852228818737,
-          "adx": 22.640484172295377,
-          "rsi": 35.70154055834789,
+          "adx": 22.640484172294723,
+          "rsi": 35.70154055834786,
           "support": 68.87999725341797,
           "resistance": 83.5999984741211,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-01",
@@ -1456,12 +1455,12 @@
           "low": 67.79000091552734,
           "close": 67.8499984741211,
           "atr": 2.0439079031461707,
-          "adx": 24.165639822152173,
-          "rsi": 32.44815637839504,
+          "adx": 24.165639822151558,
+          "rsi": 32.44815637839501,
           "support": 68.87999725341797,
           "resistance": 83.5999984741211,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-02",
@@ -1470,12 +1469,12 @@
           "low": 66.75,
           "close": 67.05999755859375,
           "atr": 1.9779146776773036,
-          "adx": 25.8366391727506,
-          "rsi": 31.05639503967022,
+          "adx": 25.836639172750022,
+          "rsi": 31.056395039670207,
           "support": 67.79000091552734,
           "resistance": 83.5999984741211,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-05",
@@ -1484,12 +1483,12 @@
           "low": 66.54000091552734,
           "close": 67.5,
           "atr": 1.9052064210198287,
-          "adx": 27.439448074148235,
-          "rsi": 32.785610754123965,
+          "adx": 27.4394480741477,
+          "rsi": 32.78561075412394,
           "support": 66.75,
           "resistance": 82.69000244140625,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-06",
@@ -1498,12 +1497,12 @@
           "low": 67.30999755859375,
           "close": 68.69000244140625,
           "atr": 1.8741203352829212,
-          "adx": 28.056254248630605,
-          "rsi": 37.361485071759176,
+          "adx": 28.056254248630104,
+          "rsi": 37.361485071759155,
           "support": 66.54000091552734,
           "resistance": 81.0199966430664,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-07",
@@ -1512,12 +1511,12 @@
           "low": 68.41000366210938,
           "close": 69.69999694824219,
           "atr": 1.839540267737601,
-          "adx": 27.987903645384083,
-          "rsi": 41.030863009806055,
+          "adx": 27.987903645383618,
+          "rsi": 41.03086300980603,
           "support": 66.54000091552734,
           "resistance": 81.0199966430664,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-08",
@@ -1526,12 +1525,12 @@
           "low": 69.72000122070312,
           "close": 71.56999969482422,
           "atr": 1.8452878056377613,
-          "adx": 26.903214697334274,
-          "rsi": 47.19832661309466,
+          "adx": 26.903214697333844,
+          "rsi": 47.19832661309465,
           "support": 66.54000091552734,
           "resistance": 81.0199966430664,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-09",
@@ -1540,12 +1539,12 @@
           "low": 70.19000244140625,
           "close": 70.30000305175781,
           "atr": 1.849909821857553,
-          "adx": 25.646551759793336,
-          "rsi": 43.844490312481184,
+          "adx": 25.646551759792935,
+          "rsi": 43.84449031248118,
           "support": 66.54000091552734,
           "resistance": 81.0199966430664,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-12",
@@ -1554,12 +1553,12 @@
           "low": 70.55999755859375,
           "close": 70.61000061035156,
           "atr": 1.8070591202962991,
-          "adx": 24.479650460648177,
-          "rsi": 44.87419010853747,
+          "adx": 24.479650460647804,
+          "rsi": 44.874190108537455,
           "support": 66.54000091552734,
           "resistance": 81.0199966430664,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-13",
@@ -1568,12 +1567,12 @@
           "low": 70.41999816894531,
           "close": 70.45999908447266,
           "atr": 1.7565547884266415,
-          "adx": 23.463236281785807,
-          "rsi": 44.4494660247341,
+          "adx": 23.46323628178546,
+          "rsi": 44.449466024734086,
           "support": 66.54000091552734,
           "resistance": 79.4800033569336,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-14",
@@ -1582,12 +1581,12 @@
           "low": 69.37000274658203,
           "close": 70.56999969482422,
           "atr": 1.7660865456567696,
-          "adx": 23.014611562112822,
-          "rsi": 44.86160952076842,
+          "adx": 23.014611562112496,
+          "rsi": 44.861609520768404,
           "support": 66.54000091552734,
           "resistance": 77.80000305175781,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-15",
@@ -1596,12 +1595,12 @@
           "low": 71.33999633789062,
           "close": 72.61000061035156,
           "atr": 1.8185089352527146,
-          "adx": 21.54830426511696,
-          "rsi": 51.97743826050299,
+          "adx": 21.548304265116656,
+          "rsi": 51.97743826050298,
           "support": 66.54000091552734,
           "resistance": 76.95999908447266,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-16",
@@ -1610,12 +1609,12 @@
           "low": 69.76000213623047,
           "close": 70.52999877929688,
           "atr": 1.892186759457599,
-          "adx": 20.921314035769694,
-          "rsi": 45.52609902243935,
+          "adx": 20.92131403576941,
+          "rsi": 45.52609902243933,
           "support": 66.54000091552734,
           "resistance": 73.87000274658203,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-19",
@@ -1624,12 +1623,12 @@
           "low": 69.0199966430664,
           "close": 69.8499984741211,
           "atr": 1.8648878577985182,
-          "adx": 20.653806295195295,
-          "rsi": 43.619977777125676,
+          "adx": 20.65380629519503,
+          "rsi": 43.61997777712566,
           "support": 66.54000091552734,
           "resistance": 73.87000274658203,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-20",
@@ -1638,12 +1637,12 @@
           "low": 68.19999694824219,
           "close": 68.69000244140625,
           "atr": 1.907396347517709,
-          "adx": 20.741709086133778,
-          "rsi": 40.50449479975878,
+          "adx": 20.741709086133532,
+          "rsi": 40.504494799758774,
           "support": 66.54000091552734,
           "resistance": 73.76000213623047,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-21",
@@ -1652,12 +1651,12 @@
           "low": 64.0999984741211,
           "close": 65.04000091552734,
           "atr": 2.0990111775010982,
-          "adx": 22.130985774369467,
+          "adx": 22.13098577436924,
           "rsi": 32.61164447402767,
           "support": 66.54000091552734,
           "resistance": 73.06999969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-22",
@@ -1666,12 +1665,12 @@
           "low": 65.0199966430664,
           "close": 67.05000305175781,
           "atr": 2.1255104663012427,
-          "adx": 23.19803439156629,
+          "adx": 23.198034391566075,
           "rsi": 39.59251464499778,
           "support": 64.0999984741211,
           "resistance": 73.06999969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-23",
@@ -1680,12 +1679,12 @@
           "low": 65.77999877929688,
           "close": 65.8499984741211,
           "atr": 2.1194026412459643,
-          "adx": 23.98383109631862,
+          "adx": 23.983831096318422,
           "rsi": 37.12018753285765,
           "support": 64.0999984741211,
           "resistance": 73.06999969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-26",
@@ -1694,12 +1693,12 @@
           "low": 62.86000061035156,
           "close": 63.900001525878906,
           "atr": 2.181588014283362,
-          "adx": 25.495391260141265,
+          "adx": 25.49539126014108,
           "rsi": 33.46340838885419,
           "support": 64.0999984741211,
           "resistance": 73.06999969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-27",
@@ -1708,12 +1707,12 @@
           "low": 62.47999954223633,
           "close": 62.52000045776367,
           "atr": 2.1271890120947345,
-          "adx": 26.98825252315721,
-          "rsi": 31.126463232777567,
+          "adx": 26.988252523157037,
+          "rsi": 31.126463232777553,
           "support": 62.86000061035156,
           "resistance": 73.06999969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-28",
@@ -1722,12 +1721,12 @@
           "low": 61.5099983215332,
           "close": 61.9900016784668,
           "atr": 2.0566757401126607,
-          "adx": 28.60015622677124,
+          "adx": 28.60015622677108,
           "rsi": 30.25264358059951,
           "support": 62.47999954223633,
           "resistance": 73.06999969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-29",
@@ -1736,12 +1735,12 @@
           "low": 61.38999938964844,
           "close": 62.04999923706055,
           "atr": 1.9954846703145745,
-          "adx": 30.124997308584657,
-          "rsi": 30.490535323250157,
+          "adx": 30.124997308584508,
+          "rsi": 30.490535323250143,
           "support": 61.5099983215332,
           "resistance": 73.06999969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-30",
@@ -1750,12 +1749,12 @@
           "low": 61.63999938964844,
           "close": 62.08000183105469,
           "atr": 1.9536643258215414,
-          "adx": 31.207163301201756,
+          "adx": 31.20716330120162,
           "rsi": 30.617976123557554,
           "support": 61.38999938964844,
           "resistance": 73.06999969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-02",
@@ -1764,12 +1763,12 @@
           "low": 61.709999084472656,
           "close": 62.34000015258789,
           "atr": 1.89840261006113,
-          "adx": 32.21203172291764,
+          "adx": 32.21203172291751,
           "rsi": 31.785161464413832,
           "support": 61.38999938964844,
           "resistance": 73.06999969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-03",
@@ -1778,12 +1777,12 @@
           "low": 61.900001525878906,
           "close": 63.41999816894531,
           "atr": 1.8749452589727793,
-          "adx": 32.69288034006918,
+          "adx": 32.69288034006906,
           "rsi": 36.559329713376215,
           "support": 61.38999938964844,
           "resistance": 73.06999969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-04",
@@ -1792,12 +1791,12 @@
           "low": 64.0199966430664,
           "close": 66.38999938964844,
           "atr": 1.981020641214121,
-          "adx": 31.042688157980937,
-          "rsi": 47.45114932026119,
+          "adx": 31.042688157980827,
+          "rsi": 47.45114932026118,
           "support": 61.38999938964844,
           "resistance": 73.06999969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-05",
@@ -1806,12 +1805,12 @@
           "low": 64.66999816894531,
           "close": 65.55999755859375,
           "atr": 2.0409477164719854,
-          "adx": 29.146126073962876,
+          "adx": 29.146126073962773,
           "rsi": 45.119802054635436,
           "support": 61.38999938964844,
           "resistance": 73.06999969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-06",
@@ -1820,12 +1819,12 @@
           "low": 63.310001373291016,
           "close": 63.40999984741211,
           "atr": 2.055879749959896,
-          "adx": 27.98251029315862,
-          "rsi": 39.68118482472079,
+          "adx": 27.982510293158523,
+          "rsi": 39.68118482472077,
           "support": 61.38999938964844,
           "resistance": 73.06999969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-09",
@@ -1834,12 +1833,12 @@
           "low": 62.95000076293945,
           "close": 63.95000076293945,
           "atr": 1.9933166599969403,
-          "adx": 27.05363006440185,
+          "adx": 27.053630064401762,
           "rsi": 41.58568823512161,
           "support": 61.38999938964844,
           "resistance": 73.06999969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-10",
@@ -1848,12 +1847,12 @@
           "low": 62.599998474121094,
           "close": 63.2599983215332,
           "atr": 1.9473656334841845,
-          "adx": 26.342128186353417,
-          "rsi": 39.854107081160734,
+          "adx": 26.342128186353335,
+          "rsi": 39.85410708116072,
           "support": 61.38999938964844,
           "resistance": 73.06999969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-11",
@@ -1862,12 +1861,12 @@
           "low": 62.75,
           "close": 64.54000091552734,
           "atr": 1.9375536281348678,
-          "adx": 25.19331005363585,
-          "rsi": 44.473099944778525,
+          "adx": 25.193310053635773,
+          "rsi": 44.47309994477852,
           "support": 61.38999938964844,
           "resistance": 73.06999969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-12",
@@ -1876,12 +1875,12 @@
           "low": 62.54999923706055,
           "close": 62.689998626708984,
           "atr": 1.9412999174442913,
-          "adx": 24.22451061085436,
-          "rsi": 39.724692688372635,
+          "adx": 24.224510610854285,
+          "rsi": 39.72469268837263,
           "support": 61.38999938964844,
           "resistance": 73.06999969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-13",
@@ -1890,12 +1889,12 @@
           "low": 62.119998931884766,
           "close": 62.150001525878906,
           "atr": 1.9333500541307482,
-          "adx": 23.540626961463055,
-          "rsi": 38.43472686992961,
+          "adx": 23.540626961462984,
+          "rsi": 38.434726869929605,
           "support": 61.38999938964844,
           "resistance": 71.9000015258789,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-16",
@@ -1904,12 +1903,12 @@
           "low": 60.47999954223633,
           "close": 60.75,
           "atr": 1.973825050264266,
-          "adx": 23.655996733933172,
+          "adx": 23.655996733933108,
           "rsi": 35.23971950576859,
           "support": 61.38999938964844,
           "resistance": 70.66000366210938,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-17",
@@ -1918,12 +1917,12 @@
           "low": 59.40999984741211,
           "close": 59.68000030517578,
           "atr": 1.9471231519683252,
-          "adx": 24.188676545980965,
-          "rsi": 32.98299774060898,
+          "adx": 24.188676545980904,
+          "rsi": 32.982997740608965,
           "support": 60.47999954223633,
           "resistance": 70.66000366210938,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-18",
@@ -1932,12 +1931,12 @@
           "low": 59.41999816894531,
           "close": 59.81999969482422,
           "atr": 1.8851859147602084,
-          "adx": 24.683307800025343,
+          "adx": 24.683307800025286,
           "rsi": 33.58231458378822,
           "support": 59.40999984741211,
           "resistance": 67.81999969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-19",
@@ -1946,12 +1945,12 @@
           "low": 58.18000030517578,
           "close": 58.459999084472656,
           "atr": 1.9126726678318844,
-          "adx": 25.618153314923024,
+          "adx": 25.61815331492297,
           "rsi": 30.709292639873382,
           "support": 59.40999984741211,
           "resistance": 67.81999969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-20",
@@ -1960,12 +1959,12 @@
           "low": 56.560001373291016,
           "close": 56.72999954223633,
           "atr": 1.9753386987603267,
-          "adx": 27.01828162596328,
+          "adx": 27.01828162596323,
           "rsi": 27.487781909389412,
           "support": 58.18000030517578,
           "resistance": 67.81999969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-23",
@@ -1974,12 +1973,12 @@
           "low": 57.22999954223633,
           "close": 58.099998474121094,
           "atr": 1.9685288679999629,
-          "adx": 28.31840077192923,
+          "adx": 28.318400771929184,
           "rsi": 33.442304779897455,
           "support": 56.560001373291016,
           "resistance": 67.48999786376953,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-24",
@@ -1988,12 +1987,12 @@
           "low": 57.56999969482422,
           "close": 58.869998931884766,
           "atr": 1.9814912007056016,
-          "adx": 28.624686819886797,
+          "adx": 28.624686819886755,
           "rsi": 36.59384347789331,
           "support": 56.560001373291016,
           "resistance": 67.48999786376953,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-25",
@@ -2002,12 +2001,12 @@
           "low": 57.029998779296875,
           "close": 59.40999984741211,
           "atr": 2.0213847517642973,
-          "adx": 29.11861792952067,
+          "adx": 29.11861792952063,
           "rsi": 38.78303793243107,
           "support": 56.560001373291016,
           "resistance": 67.48999786376953,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-27",
@@ -2016,12 +2015,12 @@
           "low": 59.97999954223633,
           "close": 60.93000030517578,
           "atr": 1.999142918386323,
-          "adx": 28.429168760931454,
+          "adx": 28.429168760931418,
           "rsi": 44.58305652151237,
           "support": 56.560001373291016,
           "resistance": 67.48999786376953,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-30",
@@ -2030,12 +2029,12 @@
           "low": 59.869998931884766,
           "close": 61.58000183105469,
           "atr": 1.9970613685518088,
-          "adx": 27.31108883818759,
+          "adx": 27.311088838187555,
           "rsi": 46.89995928060239,
           "support": 56.560001373291016,
           "resistance": 67.48999786376953,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-01",
@@ -2044,12 +2043,12 @@
           "low": 60.790000915527344,
           "close": 61.02000045776367,
           "atr": 1.9336998858232197,
-          "adx": 26.23258865653252,
+          "adx": 26.23258865653249,
           "rsi": 45.14862454508602,
           "support": 56.560001373291016,
           "resistance": 67.48999786376953,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-02",
@@ -2058,12 +2057,12 @@
           "low": 59.650001525878906,
           "close": 60.20000076293945,
           "atr": 1.9127212789535923,
-          "adx": 25.81317529758196,
+          "adx": 25.81317529758193,
           "rsi": 42.6378851699988,
           "support": 56.560001373291016,
           "resistance": 67.48999786376953,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-03",
@@ -2072,12 +2071,12 @@
           "low": 58.720001220703125,
           "close": 59.779998779296875,
           "atr": 1.8818125834737878,
-          "adx": 25.852634111257593,
+          "adx": 25.85263411125757,
           "rsi": 41.36890887332351,
           "support": 56.560001373291016,
           "resistance": 67.48999786376953,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-04",
@@ -2086,12 +2085,12 @@
           "low": 57.93000030517578,
           "close": 57.97999954223633,
           "atr": 1.9252543892091982,
-          "adx": 26.228653653303663,
+          "adx": 26.228653653303642,
           "rsi": 36.37271546167789,
           "support": 56.560001373291016,
           "resistance": 67.48999786376953,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-07",
@@ -2100,12 +2099,12 @@
           "low": 58.02000045776367,
           "close": 58.97999954223633,
           "atr": 1.906307636223692,
-          "adx": 26.57781465663216,
+          "adx": 26.57781465663214,
           "rsi": 40.66039381024052,
           "support": 56.560001373291016,
           "resistance": 64.55999755859375,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-08",
@@ -2114,12 +2113,12 @@
           "low": 58.790000915527344,
           "close": 59.459999084472656,
           "atr": 1.9051427614683167,
-          "adx": 26.062126704977402,
+          "adx": 26.06212670497738,
           "rsi": 42.65785455791345,
           "support": 56.560001373291016,
           "resistance": 64.55999755859375,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-09",
@@ -2128,12 +2127,12 @@
           "low": 59.11000061035156,
           "close": 59.939998626708984,
           "atr": 1.8783467627417851,
-          "adx": 25.58327360701227,
+          "adx": 25.58327360701225,
           "rsi": 44.663837855025605,
           "support": 56.560001373291016,
           "resistance": 64.55999755859375,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-10",
@@ -2142,12 +2141,12 @@
           "low": 59.209999084472656,
           "close": 59.9900016784668,
           "atr": 1.890607653764554,
-          "adx": 24.640857852629864,
+          "adx": 24.640857852629843,
           "rsi": 44.880160353846335,
           "support": 56.560001373291016,
           "resistance": 64.55999755859375,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-11",
@@ -2156,12 +2155,12 @@
           "low": 58.810001373291016,
           "close": 61.88999938964844,
           "atr": 2.0341355150086318,
-          "adx": 23.024985950006073,
+          "adx": 23.02498595000605,
           "rsi": 52.48159794062785,
           "support": 56.560001373291016,
           "resistance": 64.30000305175781,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-14",
@@ -2170,12 +2169,12 @@
           "low": 58.900001525878906,
           "close": 59.40999984741211,
           "atr": 2.129554330499784,
-          "adx": 21.524533468998264,
+          "adx": 21.524533468998243,
           "rsi": 43.95987445168672,
           "support": 56.560001373291016,
           "resistance": 63.95000076293945,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-15",
@@ -2184,12 +2183,12 @@
           "low": 57.95000076293945,
           "close": 58.56999969482422,
           "atr": 2.0938719546151736,
-          "adx": 20.48970533152055,
+          "adx": 20.48970533152053,
           "rsi": 41.50177469177109,
           "support": 56.560001373291016,
           "resistance": 62.97999954223633,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-16",
@@ -2198,12 +2197,12 @@
           "low": 58.52000045776367,
           "close": 59.599998474121094,
           "atr": 2.0393095304539055,
-          "adx": 19.326575165678197,
+          "adx": 19.326575165678175,
           "rsi": 45.52420618978981,
           "support": 56.560001373291016,
           "resistance": 62.709999084472656,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-17",
@@ -2212,18 +2211,46 @@
           "low": 59.22999954223633,
           "close": 60.47999954223633,
           "atr": 1.9979302128838161,
-          "adx": 18.25159700942296,
+          "adx": 18.25159700942294,
           "rsi": 48.76564909987706,
           "support": 56.560001373291016,
           "resistance": 62.709999084472656,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
+        },
+        {
+          "session_date": "2026-12-18",
+          "open": 60.869998931884766,
+          "high": 62.27000045776367,
+          "low": 60.400001525878906,
+          "close": 61.529998779296875,
+          "atr": 1.988792264241027,
+          "adx": 18.221257339886492,
+          "rsi": 52.404709462089755,
+          "support": 56.560001373291016,
+          "resistance": 62.709999084472656,
+          "trend": "DOWN",
+          "market_regime": "MIXED"
+        },
+        {
+          "session_date": "2026-12-21",
+          "open": 61.880001068115234,
+          "high": 63.279998779296875,
+          "low": 61.279998779296875,
+          "close": 63.06999969482422,
+          "atr": 1.9895928167952392,
+          "adx": 18.714264242069216,
+          "rsi": 57.20569778100544,
+          "support": 56.560001373291016,
+          "resistance": 62.709999084472656,
+          "trend": "UP",
+          "market_regime": "MIXED"
         }
       ],
       "signal_history": [
         {
           "ticker": "NFLX",
-          "session_date": "2026-07-15",
+          "session_date": "2026-07-17",
           "direction": "neutral",
           "outcome_status": "pending",
           "realized_return_pct": 0.0,
@@ -2269,37 +2296,36 @@
       "summary": {
         "ticker": "SAP",
         "direction": "short",
-        "confidence_score": 0.5378,
-        "risk_reward": 0.2532,
+        "confidence_score": 0.533,
+        "risk_reward": 0.5404,
         "reliability_label": "Low reliability",
-        "regime": "RISK_OFF",
-        "close": 196.02999877929688,
+        "regime": "MIXED",
+        "close": 201.14999389648438,
         "trend": "DOWN",
         "warning_flags": [
           "weak-risk-reward",
-          "low-volume",
-          "overextended"
+          "low-volume"
         ],
         "strategy_name": "stand-aside"
       },
       "latest_prediction": {
         "prediction_id": "signal:SAP:adaptive-swing-v2",
         "ticker": "SAP",
-        "session_date": "2026-07-15",
+        "session_date": "2026-07-17",
         "direction": "short",
-        "entry_low": 196.03,
-        "entry_high": 197.5412,
-        "stop_loss": 218.11,
-        "confidence_score": 0.5378,
-        "risk_reward": 0.2532,
+        "entry_low": 201.15,
+        "entry_high": 202.6185,
+        "stop_loss": 214.25,
+        "confidence_score": 0.533,
+        "risk_reward": 0.5404,
         "holding_horizon_days": 8,
-        "regime": "RISK_OFF",
+        "regime": "MIXED",
         "reliability_label": "Low reliability",
         "rationale": {
           "summary": "Short bias driven by structure, regime alignment, ATR framing, and ticker-specific calibration.",
           "target_reason": "Targets combine ATR, support-resistance structure, and per-ticker model error correction.",
-          "regime": "RISK_OFF",
-          "setup_name": "trend-continuation",
+          "regime": "MIXED",
+          "setup_name": "trend-pullback",
           "reliability": "Low reliability",
           "profile_metrics": {
             "long_win_rate": 0.5,
@@ -2311,19 +2337,13 @@
         },
         "warning_flags": [
           "weak-risk-reward",
-          "low-volume",
-          "overextended"
+          "low-volume"
         ],
         "top_factors": [
           {
             "name": "Trend",
             "contribution": 2.0,
             "detail": "Primary trend is down with weak short-term structure."
-          },
-          {
-            "name": "Regime",
-            "contribution": 0.95,
-            "detail": "Risk-off backdrop supports defensive shorts."
           },
           {
             "name": "ADX",
@@ -2336,70 +2356,75 @@
             "detail": "Momentum is weak without being deeply oversold."
           },
           {
-            "name": "Extension",
-            "contribution": -0.6,
-            "detail": "Price is extended below EMA21 in ATR terms."
+            "name": "Relative strength",
+            "contribution": 0.55,
+            "detail": "Ticker lagged SPY over one month."
+          },
+          {
+            "name": "Volume",
+            "contribution": -0.45,
+            "detail": "Participation is light."
           }
         ],
         "profile_version": "adaptive-v2",
         "strategy_id": "adaptive-swing-v2",
         "signal_id": "signal:SAP:adaptive-swing-v2",
-        "generated_at": "2026-12-19T02:29:10Z",
+        "generated_at": "2026-12-22T04:03:57Z",
         "setup_name": "stand-aside",
         "setup_quality": "balanced",
         "strategy_name": "stand-aside",
-        "entry_reference_price": 196.03,
+        "entry_reference_price": 201.15,
         "targets": [
           {
             "kind": "target_1",
-            "price": 190.44,
-            "probability": 0.5378,
-            "distance_atr": 0.028516043462735313,
+            "price": 194.0705,
+            "probability": 0.533,
+            "distance_atr": 0.03519512801391994,
             "rationale": "Short bias driven by structure, regime alignment, ATR framing, and ticker-specific calibration.",
             "scope": "original",
             "version": 1,
-            "reference_price": 196.03
+            "reference_price": 201.15
           },
           {
             "kind": "target_2",
-            "price": 185.4028,
-            "probability": 0.5378,
-            "distance_atr": 0.05421211039126658,
+            "price": 190.1646,
+            "probability": 0.533,
+            "distance_atr": 0.05461297539149887,
             "rationale": "Short bias driven by structure, regime alignment, ATR framing, and ticker-specific calibration.",
             "scope": "original",
             "version": 1,
-            "reference_price": 196.03
+            "reference_price": 201.15
           },
           {
             "kind": "probabilistic_target",
-            "price": 190.7545,
-            "probability": 0.5378,
-            "distance_atr": 0.0269116971892057,
+            "price": 196.0235,
+            "probability": 0.533,
+            "distance_atr": 0.025485955754412093,
             "rationale": "Short bias driven by structure, regime alignment, ATR framing, and ticker-specific calibration.",
             "scope": "original",
             "version": 1,
-            "reference_price": 196.03
+            "reference_price": 201.15
           }
         ]
       },
       "latest_signal": {
         "prediction_id": "signal:SAP:adaptive-swing-v2",
         "ticker": "SAP",
-        "session_date": "2026-07-15",
+        "session_date": "2026-07-17",
         "direction": "short",
-        "entry_low": 196.03,
-        "entry_high": 197.5412,
-        "stop_loss": 218.11,
-        "confidence_score": 0.5378,
-        "risk_reward": 0.2532,
+        "entry_low": 201.15,
+        "entry_high": 202.6185,
+        "stop_loss": 214.25,
+        "confidence_score": 0.533,
+        "risk_reward": 0.5404,
         "holding_horizon_days": 8,
-        "regime": "RISK_OFF",
+        "regime": "MIXED",
         "reliability_label": "Low reliability",
         "rationale": {
           "summary": "Short bias driven by structure, regime alignment, ATR framing, and ticker-specific calibration.",
           "target_reason": "Targets combine ATR, support-resistance structure, and per-ticker model error correction.",
-          "regime": "RISK_OFF",
-          "setup_name": "trend-continuation",
+          "regime": "MIXED",
+          "setup_name": "trend-pullback",
           "reliability": "Low reliability",
           "profile_metrics": {
             "long_win_rate": 0.5,
@@ -2411,19 +2436,13 @@
         },
         "warning_flags": [
           "weak-risk-reward",
-          "low-volume",
-          "overextended"
+          "low-volume"
         ],
         "top_factors": [
           {
             "name": "Trend",
             "contribution": 2.0,
             "detail": "Primary trend is down with weak short-term structure."
-          },
-          {
-            "name": "Regime",
-            "contribution": 0.95,
-            "detail": "Risk-off backdrop supports defensive shorts."
           },
           {
             "name": "ADX",
@@ -2436,49 +2455,54 @@
             "detail": "Momentum is weak without being deeply oversold."
           },
           {
-            "name": "Extension",
-            "contribution": -0.6,
-            "detail": "Price is extended below EMA21 in ATR terms."
+            "name": "Relative strength",
+            "contribution": 0.55,
+            "detail": "Ticker lagged SPY over one month."
+          },
+          {
+            "name": "Volume",
+            "contribution": -0.45,
+            "detail": "Participation is light."
           }
         ],
         "profile_version": "adaptive-v2",
         "strategy_id": "adaptive-swing-v2",
         "signal_id": "signal:SAP:adaptive-swing-v2",
-        "generated_at": "2026-12-19T02:29:10Z",
+        "generated_at": "2026-12-22T04:03:57Z",
         "setup_name": "stand-aside",
         "setup_quality": "balanced",
         "strategy_name": "stand-aside",
-        "entry_reference_price": 196.03,
+        "entry_reference_price": 201.15,
         "targets": [
           {
             "kind": "target_1",
-            "price": 190.44,
-            "probability": 0.5378,
-            "distance_atr": 0.028516043462735313,
+            "price": 194.0705,
+            "probability": 0.533,
+            "distance_atr": 0.03519512801391994,
             "rationale": "Short bias driven by structure, regime alignment, ATR framing, and ticker-specific calibration.",
             "scope": "original",
             "version": 1,
-            "reference_price": 196.03
+            "reference_price": 201.15
           },
           {
             "kind": "target_2",
-            "price": 185.4028,
-            "probability": 0.5378,
-            "distance_atr": 0.05421211039126658,
+            "price": 190.1646,
+            "probability": 0.533,
+            "distance_atr": 0.05461297539149887,
             "rationale": "Short bias driven by structure, regime alignment, ATR framing, and ticker-specific calibration.",
             "scope": "original",
             "version": 1,
-            "reference_price": 196.03
+            "reference_price": 201.15
           },
           {
             "kind": "probabilistic_target",
-            "price": 190.7545,
-            "probability": 0.5378,
-            "distance_atr": 0.0269116971892057,
+            "price": 196.0235,
+            "probability": 0.533,
+            "distance_atr": 0.025485955754412093,
             "rationale": "Short bias driven by structure, regime alignment, ATR framing, and ticker-specific calibration.",
             "scope": "original",
             "version": 1,
-            "reference_price": 196.03
+            "reference_price": 201.15
           }
         ]
       },
@@ -2488,21 +2512,21 @@
         "owner_id": "signal:SAP:adaptive-swing-v2",
         "scope": "signal_original",
         "side": "neutral",
-        "reference_entry_price": 196.03,
-        "average_entry_price": 196.03,
-        "stop_loss": 218.11,
-        "target_1": 190.44,
-        "target_2": 185.4028,
+        "reference_entry_price": 201.15,
+        "average_entry_price": 201.15,
+        "stop_loss": 214.25,
+        "target_1": 194.0705,
+        "target_2": 190.1646,
         "optional_target_3": null,
-        "probabilistic_target": 190.7545,
-        "risk_reward": 0.2532,
-        "confidence_score": 0.5378,
+        "probabilistic_target": 196.0235,
+        "risk_reward": 0.5404,
+        "confidence_score": 0.533,
         "holding_horizon_days": 8,
         "rationale": {
           "summary": "Short bias driven by structure, regime alignment, ATR framing, and ticker-specific calibration.",
           "target_reason": "Targets combine ATR, support-resistance structure, and per-ticker model error correction.",
-          "regime": "RISK_OFF",
-          "setup_name": "trend-continuation",
+          "regime": "MIXED",
+          "setup_name": "trend-pullback",
           "reliability": "Low reliability",
           "profile_metrics": {
             "long_win_rate": 0.5,
@@ -2514,10 +2538,9 @@
         },
         "warning_flags": [
           "weak-risk-reward",
-          "low-volume",
-          "overextended"
+          "low-volume"
         ],
-        "generated_at": "2026-12-19T02:29:10Z",
+        "generated_at": "2026-12-22T04:03:57Z",
         "version_tag": "adaptive-v2",
         "ticker_symbol": "SAP"
       },
@@ -2527,9 +2550,9 @@
         "closed_signal_count": 109,
         "long_win_rate": 0.5,
         "short_win_rate": 0.5,
-        "volatility_rolling": 0.30476304281261296,
-        "atr_rolling": 5.037170957266817,
-        "recent_drawdown": -0.1950478390263849,
+        "volatility_rolling": 0.28029492397079964,
+        "atr_rolling": 4.8949075083494415,
+        "recent_drawdown": -0.1740237551646362,
         "mean_target_error": 0.0,
         "mean_mae": 0.0,
         "mean_mfe": 0.0,
@@ -2537,64 +2560,36 @@
         "avg_days_to_stop": null,
         "long_effectiveness": 0.5,
         "short_effectiveness": 0.5,
-        "dominant_regime": "RISK_OFF",
+        "dominant_regime": "MIXED",
         "confidence_floor": 0.52992,
         "target_aggression": 0.99744,
         "target_shrink_factor": 1.0,
         "reliability_score": 0.484,
         "insufficient_data": false,
         "trend_persistence": 0.2,
-        "gap_behavior": 0.2256380304076634,
+        "gap_behavior": 0.6231305111490518,
         "setup_win_rate": 0.0,
         "target_overshoot_rate": 0.0,
         "target_undershoot_rate": 0.0,
         "confidence_calibration_error": 0.050000000000000044,
         "regime_distribution": {
-          "RISK_OFF": 1.0
+          "MIXED": 1.0
         }
       },
       "snapshots": [
-        {
-          "session_date": "2026-06-30",
-          "open": 152.19000244140625,
-          "high": 154.77999877929688,
-          "low": 151.9499969482422,
-          "close": 154.11000061035156,
-          "atr": 5.773341023003782,
-          "adx": 21.842054709567314,
-          "rsi": 39.36983081974521,
-          "support": 148.05999755859375,
-          "resistance": 196.38999938964844,
-          "trend": "DOWN",
-          "market_regime": "RISK_OFF"
-        },
-        {
-          "session_date": "2026-07-01",
-          "open": 157.8000030517578,
-          "high": 160.7100067138672,
-          "low": 156.75,
-          "close": 159.14999389648438,
-          "atr": 5.832388528754628,
-          "adx": 21.137588778669226,
-          "rsi": 45.231907183611916,
-          "support": 148.05999755859375,
-          "resistance": 194.1199951171875,
-          "trend": "DOWN",
-          "market_regime": "RISK_OFF"
-        },
         {
           "session_date": "2026-07-02",
           "open": 159.8699951171875,
           "high": 163.0399932861328,
           "low": 159.5500030517578,
           "close": 162.58999633789062,
-          "atr": 5.6936464473899004,
-          "adx": 20.127824074097116,
-          "rsi": 48.86592124758128,
+          "atr": 5.693646447389812,
+          "adx": 20.127824074089656,
+          "rsi": 48.86592124757957,
           "support": 148.05999755859375,
           "resistance": 192.47999572753906,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-06",
@@ -2602,13 +2597,13 @@
           "high": 161.75999450683594,
           "low": 158.64999389648438,
           "close": 160.49000549316406,
-          "atr": 5.5683861612482115,
-          "adx": 19.310811990845362,
-          "rsi": 46.823405935576005,
+          "atr": 5.568386161248129,
+          "adx": 19.310811990838694,
+          "rsi": 46.82340593557431,
           "support": 148.05999755859375,
           "resistance": 192.47999572753906,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-07",
@@ -2616,13 +2611,13 @@
           "high": 165.9499969482422,
           "low": 162.5800018310547,
           "close": 162.77000427246094,
-          "atr": 5.560643682236062,
-          "adx": 17.958611133371843,
-          "rsi": 49.30116517943273,
+          "atr": 5.560643682235986,
+          "adx": 17.958611133365363,
+          "rsi": 49.30116517943119,
           "support": 148.05999755859375,
           "resistance": 192.1300048828125,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-08",
@@ -2630,13 +2625,13 @@
           "high": 158.5800018310547,
           "low": 156.3300018310547,
           "close": 157.4199981689453,
-          "atr": 5.62345502217679,
-          "adx": 17.496213966771794,
-          "rsi": 44.107698697135845,
+          "atr": 5.623455022176719,
+          "adx": 17.496213966765975,
+          "rsi": 44.107698697134325,
           "support": 148.05999755859375,
           "resistance": 183.6699981689453,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-09",
@@ -2644,13 +2639,13 @@
           "high": 158.61000061035156,
           "low": 153.2899932861328,
           "close": 158.4600067138672,
-          "atr": 5.601780186608359,
-          "adx": 17.43548339218694,
-          "rsi": 45.313695181959815,
+          "atr": 5.601780186608293,
+          "adx": 17.435483392181695,
+          "rsi": 45.313695181958366,
           "support": 148.05999755859375,
           "resistance": 180.69000244140625,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-10",
@@ -2658,13 +2653,13 @@
           "high": 160.63999938964844,
           "low": 156.60000610351562,
           "close": 157.86000061035156,
-          "atr": 5.4902239794315335,
-          "adx": 17.043800446357142,
-          "rsi": 44.71425821131075,
+          "atr": 5.490223979431472,
+          "adx": 17.04380044635245,
+          "rsi": 44.71425821130931,
           "support": 148.05999755859375,
           "resistance": 173.85000610351562,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-13",
@@ -2672,13 +2667,13 @@
           "high": 161.24000549316406,
           "low": 157.27999877929688,
           "close": 159.97000122070312,
-          "atr": 5.380922746176937,
-          "adx": 16.578960286402864,
-          "rsi": 47.351856795803535,
+          "atr": 5.38092274617688,
+          "adx": 16.57896028639869,
+          "rsi": 47.35185679580221,
           "support": 148.05999755859375,
           "resistance": 168.19000244140625,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-14",
@@ -2686,13 +2681,13 @@
           "high": 157.25,
           "low": 152.52999877929688,
           "close": 154.80999755859375,
-          "atr": 5.527999867264746,
-          "adx": 16.76929054706181,
-          "rsi": 42.06639467789527,
+          "atr": 5.527999867264692,
+          "adx": 16.769290547058063,
+          "rsi": 42.066394677893975,
           "support": 148.05999755859375,
           "resistance": 168.19000244140625,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-15",
@@ -2700,13 +2695,13 @@
           "high": 159.41000366210938,
           "low": 155.47000122070312,
           "close": 155.91000366210938,
-          "atr": 5.461714598425523,
-          "adx": 16.55852013897317,
-          "rsi": 43.51389070813267,
+          "atr": 5.461714598425473,
+          "adx": 16.558520138969833,
+          "rsi": 43.51389070813144,
           "support": 148.05999755859375,
           "resistance": 168.19000244140625,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-16",
@@ -2714,13 +2709,13 @@
           "high": 162.27999877929688,
           "low": 154.72999572753906,
           "close": 161.63999938964844,
-          "atr": 5.610878059377829,
-          "adx": 15.865895857845567,
-          "rsi": 50.45782749728538,
+          "atr": 5.610878059377783,
+          "adx": 15.865895857842625,
+          "rsi": 50.45782749728443,
           "support": 148.05999755859375,
           "resistance": 168.19000244140625,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-17",
@@ -2728,13 +2723,13 @@
           "high": 160.6300048828125,
           "low": 157.25999450683594,
           "close": 159.0399932861328,
-          "atr": 5.52295854676602,
-          "adx": 15.222744739655651,
-          "rsi": 47.59851108306342,
+          "atr": 5.522958546765977,
+          "adx": 15.222744739653075,
+          "rsi": 47.59851108306248,
           "support": 148.05999755859375,
           "resistance": 166.16000366210938,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-20",
@@ -2742,13 +2737,13 @@
           "high": 159.72000122070312,
           "low": 154.1699981689453,
           "close": 158.35000610351562,
-          "atr": 5.524890297122576,
-          "adx": 15.097266374359183,
-          "rsi": 46.839931310068856,
+          "atr": 5.524890297122537,
+          "adx": 15.097266374356916,
+          "rsi": 46.83993131006791,
           "support": 148.05999755859375,
           "resistance": 165.9499969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-21",
@@ -2756,13 +2751,13 @@
           "high": 157.24000549316406,
           "low": 154.3300018310547,
           "close": 154.33999633789062,
-          "atr": 5.417398438218173,
-          "adx": 14.980750749441032,
-          "rsi": 42.59157724900873,
+          "atr": 5.417398438218137,
+          "adx": 14.980750749439053,
+          "rsi": 42.591577249007806,
           "support": 148.05999755859375,
           "resistance": 165.9499969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-22",
@@ -2770,13 +2765,13 @@
           "high": 155.27000427246094,
           "low": 147.4499969482422,
           "close": 148.75,
-          "atr": 5.5890133586467865,
-          "adx": 15.82916256137444,
-          "rsi": 37.48724686197899,
+          "atr": 5.589013358646752,
+          "adx": 15.82916256137267,
+          "rsi": 37.48724686197811,
           "support": 148.05999755859375,
           "resistance": 165.9499969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-23",
@@ -2784,13 +2779,13 @@
           "high": 150.22999572753906,
           "low": 144.97000122070312,
           "close": 146.3800048828125,
-          "atr": 5.565512012088869,
-          "adx": 16.913059998589326,
-          "rsi": 35.542412716573665,
+          "atr": 5.565512012088837,
+          "adx": 16.913059998587737,
+          "rsi": 35.54241271657281,
           "support": 147.4499969482422,
           "resistance": 165.9499969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-24",
@@ -2798,13 +2793,13 @@
           "high": 161.30999755859375,
           "low": 153.2100067138672,
           "close": 160.0,
-          "atr": 6.234403488066896,
-          "adx": 15.91463885928849,
-          "rsi": 51.20841362375159,
+          "atr": 6.234403488066866,
+          "adx": 15.914638859287114,
+          "rsi": 51.20841362375109,
           "support": 144.97000122070312,
           "resistance": 165.9499969482422,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-27",
@@ -2812,13 +2807,13 @@
           "high": 173.3699951171875,
           "low": 167.6999969482422,
           "close": 171.00999450683594,
-          "atr": 6.744088604432654,
-          "adx": 16.04412072128155,
-          "rsi": 59.729030223005616,
+          "atr": 6.744088604432626,
+          "adx": 16.044120721280162,
+          "rsi": 59.729030223005275,
           "support": 144.97000122070312,
           "resistance": 165.9499969482422,
           "trend": "LATERAL",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-28",
@@ -2826,13 +2821,13 @@
           "high": 182.17999267578125,
           "low": 175.1999969482422,
           "close": 179.1699981689453,
-          "atr": 7.060225001897844,
-          "adx": 16.965815274991844,
-          "rsi": 64.65550039231744,
+          "atr": 7.060225001897818,
+          "adx": 16.96581527499044,
+          "rsi": 64.65550039231718,
           "support": 144.97000122070312,
           "resistance": 173.3699951171875,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-29",
@@ -2840,13 +2835,13 @@
           "high": 188.86000061035156,
           "low": 181.3000030517578,
           "close": 185.99000549316406,
-          "atr": 7.2480662475770155,
-          "adx": 18.330225459118264,
-          "rsi": 68.16123585537073,
+          "atr": 7.2480662475769915,
+          "adx": 18.33022545911685,
+          "rsi": 68.16123585537053,
           "support": 144.97000122070312,
           "resistance": 182.17999267578125,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-30",
@@ -2854,13 +2849,13 @@
           "high": 183.05999755859375,
           "low": 178.5399932861328,
           "close": 180.8800048828125,
-          "atr": 7.262490958966604,
-          "adx": 19.18233291266238,
-          "rsi": 63.11023011142752,
+          "atr": 7.262490958966581,
+          "adx": 19.182332912660964,
+          "rsi": 63.1102301114273,
           "support": 144.97000122070312,
           "resistance": 188.86000061035156,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-07-31",
@@ -2868,13 +2863,13 @@
           "high": 184.05999755859375,
           "low": 177.92999267578125,
           "close": 183.6199951171875,
-          "atr": 7.181599096384168,
-          "adx": 20.055180290835924,
-          "rsi": 64.62400673732864,
+          "atr": 7.181599096384147,
+          "adx": 20.05518029083451,
+          "rsi": 64.62400673732844,
           "support": 144.97000122070312,
           "resistance": 188.86000061035156,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-03",
@@ -2882,13 +2877,13 @@
           "high": 194.38999938964844,
           "low": 188.72999572753906,
           "close": 189.64999389648438,
-          "atr": 7.437913751818223,
-          "adx": 21.620984473548738,
-          "rsi": 67.75953051731938,
+          "atr": 7.437913751818203,
+          "adx": 21.620984473547335,
+          "rsi": 67.7595305173192,
           "support": 144.97000122070312,
           "resistance": 188.86000061035156,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-04",
@@ -2896,13 +2891,13 @@
           "high": 195.8000030517578,
           "low": 190.5500030517578,
           "close": 195.49000549316406,
-          "atr": 7.345920566350737,
-          "adx": 23.166776438648874,
-          "rsi": 70.48778243322496,
+          "atr": 7.34592056635072,
+          "adx": 23.166776438647478,
+          "rsi": 70.48778243322482,
           "support": 144.97000122070312,
           "resistance": 194.38999938964844,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-05",
@@ -2910,13 +2905,13 @@
           "high": 199.02999877929688,
           "low": 194.8800048828125,
           "close": 197.3300018310547,
-          "atr": 7.117640089931712,
-          "adx": 24.812199301444497,
-          "rsi": 71.31150102791715,
+          "atr": 7.117640089931696,
+          "adx": 24.812199301443105,
+          "rsi": 71.311501027917,
           "support": 144.97000122070312,
           "resistance": 195.8000030517578,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-06",
@@ -2924,13 +2919,13 @@
           "high": 199.5500030517578,
           "low": 194.92999267578125,
           "close": 199.4600067138672,
-          "atr": 6.939237967506344,
-          "adx": 26.374313785716193,
-          "rsi": 72.27617057294017,
+          "atr": 6.939237967506329,
+          "adx": 26.374313785714808,
+          "rsi": 72.27617057294006,
           "support": 144.97000122070312,
           "resistance": 199.02999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-07",
@@ -2938,13 +2933,13 @@
           "high": 207.52999877929688,
           "low": 203.00999450683594,
           "close": 206.16000366210938,
-          "atr": 7.020006117358011,
-          "adx": 28.313463552800833,
-          "rsi": 75.11117549195357,
+          "atr": 7.020006117357997,
+          "adx": 28.31346355279946,
+          "rsi": 75.11117549195347,
           "support": 144.97000122070312,
           "resistance": 199.5500030517578,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-10",
@@ -2952,13 +2947,13 @@
           "high": 209.2899932861328,
           "low": 203.6699981689453,
           "close": 208.5500030517578,
-          "atr": 6.920005331631545,
-          "adx": 30.212275523668644,
-          "rsi": 76.05193558163097,
+          "atr": 6.920005331631532,
+          "adx": 30.212275523667284,
+          "rsi": 76.05193558163089,
           "support": 144.97000122070312,
           "resistance": 207.52999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-11",
@@ -2966,13 +2961,13 @@
           "high": 211.49000549316406,
           "low": 207.47999572753906,
           "close": 209.67999267578125,
-          "atr": 6.712148505488221,
-          "adx": 32.098797014367854,
-          "rsi": 76.50413222862167,
+          "atr": 6.712148505488208,
+          "adx": 32.09879701436651,
+          "rsi": 76.50413222862159,
           "support": 144.97000122070312,
           "resistance": 209.2899932861328,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-12",
@@ -2980,13 +2975,13 @@
           "high": 206.77999877929688,
           "low": 202.52999877929688,
           "close": 204.14999389648438,
-          "atr": 6.7434231762736605,
-          "adx": 32.90086371301338,
-          "rsi": 69.57983680004907,
+          "atr": 6.743423176273649,
+          "adx": 32.900863713012065,
+          "rsi": 69.57983680004895,
           "support": 144.97000122070312,
           "resistance": 211.49000549316406,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-13",
@@ -2994,13 +2989,13 @@
           "high": 210.13999938964844,
           "low": 201.38999938964844,
           "close": 209.27999877929688,
-          "atr": 6.886750092254113,
-          "adx": 33.882162959114105,
-          "rsi": 72.10236222933526,
+          "atr": 6.886750092254103,
+          "adx": 33.88216295911282,
+          "rsi": 72.10236222933516,
           "support": 144.97000122070312,
           "resistance": 211.49000549316406,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-14",
@@ -3008,13 +3003,13 @@
           "high": 214.38999938964844,
           "low": 207.57000732421875,
           "close": 207.97000122070312,
-          "atr": 6.881981661766654,
-          "adx": 35.07436613299549,
-          "rsi": 70.49479748972108,
+          "atr": 6.881981661766645,
+          "adx": 35.074366132994236,
+          "rsi": 70.49479748972098,
           "support": 144.97000122070312,
           "resistance": 211.49000549316406,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-17",
@@ -3022,13 +3017,13 @@
           "high": 209.66000366210938,
           "low": 206.3000030517578,
           "close": 207.83999633789062,
-          "atr": 6.630411586665575,
-          "adx": 35.93215774023346,
-          "rsi": 70.32721976538495,
+          "atr": 6.630411586665567,
+          "adx": 35.932157740232235,
+          "rsi": 70.32721976538485,
           "support": 144.97000122070312,
           "resistance": 214.38999938964844,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-18",
@@ -3036,13 +3031,13 @@
           "high": 213.0,
           "low": 209.5399932861328,
           "close": 210.47000122070312,
-          "atr": 6.525382449197275,
-          "adx": 36.961489294786496,
-          "rsi": 71.78828716253184,
+          "atr": 6.525382449197267,
+          "adx": 36.9614892947853,
+          "rsi": 71.78828716253176,
           "support": 144.97000122070312,
           "resistance": 214.38999938964844,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-19",
@@ -3050,13 +3045,13 @@
           "high": 218.17999267578125,
           "low": 211.24000549316406,
           "close": 215.60000610351562,
-          "atr": 6.609997378188765,
-          "adx": 38.248150527812236,
-          "rsi": 74.43277464823935,
+          "atr": 6.6099973781887575,
+          "adx": 38.248150527811084,
+          "rsi": 74.43277464823927,
           "support": 144.97000122070312,
           "resistance": 214.38999938964844,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-20",
@@ -3064,13 +3059,13 @@
           "high": 217.36000061035156,
           "low": 214.39999389648438,
           "close": 217.08999633789062,
-          "atr": 6.349283759308652,
-          "adx": 39.442907387050425,
-          "rsi": 75.16105001644125,
+          "atr": 6.349283759308646,
+          "adx": 39.442907387049296,
+          "rsi": 75.16105001644118,
           "support": 144.97000122070312,
           "resistance": 218.17999267578125,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-21",
@@ -3078,13 +3073,13 @@
           "high": 220.27000427246094,
           "low": 215.38999938964844,
           "close": 218.67999267578125,
-          "atr": 6.244335268130356,
-          "adx": 40.73658000034437,
-          "rsi": 75.94837464658626,
+          "atr": 6.2443352681303494,
+          "adx": 40.73658000034327,
+          "rsi": 75.94837464658619,
           "support": 153.2100067138672,
           "resistance": 218.17999267578125,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-24",
@@ -3092,13 +3087,13 @@
           "high": 220.08999633789062,
           "low": 216.89999389648438,
           "close": 218.66000366210938,
-          "atr": 6.026168637650062,
-          "adx": 41.937847426974464,
-          "rsi": 75.91579602692968,
+          "atr": 6.026168637650057,
+          "adx": 41.937847426973384,
+          "rsi": 75.9157960269296,
           "support": 167.6999969482422,
           "resistance": 220.27000427246094,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-25",
@@ -3106,13 +3101,13 @@
           "high": 218.08999633789062,
           "low": 214.9499969482422,
           "close": 216.92999267578125,
-          "atr": 5.860728500236999,
-          "adx": 42.573592395672456,
-          "rsi": 72.99727373096749,
+          "atr": 5.860728500236995,
+          "adx": 42.57359239567141,
+          "rsi": 72.99727373096742,
           "support": 175.1999969482422,
           "resistance": 220.27000427246094,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-26",
@@ -3120,13 +3115,13 @@
           "high": 212.32000732421875,
           "low": 208.57000732421875,
           "close": 211.67999267578125,
-          "atr": 6.03924684676025,
-          "adx": 41.75701689577317,
-          "rsi": 64.84960561803851,
+          "atr": 6.039246846760245,
+          "adx": 41.75701689577216,
+          "rsi": 64.84960561803844,
           "support": 177.92999267578125,
           "resistance": 220.27000427246094,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-27",
@@ -3134,13 +3129,13 @@
           "high": 222.39999389648438,
           "low": 215.6199951171875,
           "close": 221.1699981689453,
-          "atr": 6.3735864448990265,
-          "adx": 41.89289922491298,
-          "rsi": 71.12380717938322,
+          "atr": 6.373586444899023,
+          "adx": 41.892899224912014,
+          "rsi": 71.12380717938316,
           "support": 177.92999267578125,
           "resistance": 220.27000427246094,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-28",
@@ -3148,13 +3143,13 @@
           "high": 222.9600067138672,
           "low": 219.55999755859375,
           "close": 221.5399932861328,
-          "atr": 6.161188067068627,
-          "adx": 42.06237588937531,
-          "rsi": 71.33860987505275,
+          "atr": 6.161188067068624,
+          "adx": 42.06237588937439,
+          "rsi": 71.3386098750527,
           "support": 177.92999267578125,
           "resistance": 222.39999389648438,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-08-31",
@@ -3162,13 +3157,13 @@
           "high": 223.27999877929688,
           "low": 219.72999572753906,
           "close": 220.88999938964844,
-          "atr": 5.974674851689284,
-          "adx": 42.245932034010465,
-          "rsi": 70.3485692122062,
+          "atr": 5.97467485168928,
+          "adx": 42.245932034009584,
+          "rsi": 70.34856921220614,
           "support": 188.72999572753906,
           "resistance": 222.9600067138672,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-01",
@@ -3176,13 +3171,13 @@
           "high": 218.0,
           "low": 211.86000061035156,
           "close": 212.0399932861328,
-          "atr": 6.192912275089826,
-          "adx": 40.883642737295894,
-          "rsi": 58.45370682532265,
+          "atr": 6.192912275089823,
+          "adx": 40.88364273729506,
+          "rsi": 58.453706825322584,
           "support": 190.5500030517578,
           "resistance": 223.27999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-02",
@@ -3190,13 +3185,13 @@
           "high": 214.14999389648438,
           "low": 209.3800048828125,
           "close": 209.69000244140625,
-          "atr": 6.091274899274259,
-          "adx": 39.19691657479536,
-          "rsi": 55.7577278305369,
+          "atr": 6.0912748992742545,
+          "adx": 39.19691657479457,
+          "rsi": 55.75772783053684,
           "support": 194.8800048828125,
           "resistance": 223.27999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-03",
@@ -3204,13 +3199,13 @@
           "high": 218.00999450683594,
           "low": 213.9600067138672,
           "close": 217.02999877929688,
-          "atr": 6.250468982571076,
-          "adx": 38.07016435906761,
-          "rsi": 61.69958589002026,
+          "atr": 6.250468982571071,
+          "adx": 38.07016435906686,
+          "rsi": 61.69958589002021,
           "support": 194.92999267578125,
           "resistance": 223.27999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-04",
@@ -3218,13 +3213,13 @@
           "high": 220.3300018310547,
           "low": 214.47000122070312,
           "close": 215.11000061035156,
-          "atr": 6.222578384555397,
-          "adx": 37.275115542566354,
-          "rsi": 59.45038036228627,
+          "atr": 6.222578384555392,
+          "adx": 37.275115542565636,
+          "rsi": 59.45038036228622,
           "support": 201.38999938964844,
           "resistance": 223.27999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-08",
@@ -3232,13 +3227,13 @@
           "high": 213.17999267578125,
           "low": 209.16000366210938,
           "close": 211.49000549316406,
-          "atr": 6.203108281961597,
-          "adx": 35.61478389549804,
-          "rsi": 55.35323164976087,
+          "atr": 6.203108281961592,
+          "adx": 35.61478389549736,
+          "rsi": 55.35323164976082,
           "support": 201.38999938964844,
           "resistance": 223.27999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-09",
@@ -3246,13 +3241,13 @@
           "high": 215.85000610351562,
           "low": 209.02999877929688,
           "close": 209.13999938964844,
-          "atr": 6.247172499265679,
-          "adx": 34.393553239281964,
-          "rsi": 52.80886545841717,
+          "atr": 6.247172499265675,
+          "adx": 34.39355323928131,
+          "rsi": 52.808865458417124,
           "support": 201.38999938964844,
           "resistance": 223.27999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-10",
@@ -3260,13 +3255,13 @@
           "high": 208.10000610351562,
           "low": 203.74000549316406,
           "close": 205.9499969482422,
-          "atr": 6.186659741924158,
-          "adx": 32.41126389369961,
-          "rsi": 49.48375561151947,
+          "atr": 6.186659741924154,
+          "adx": 32.411263893699,
+          "rsi": 49.48375561151942,
           "support": 201.38999938964844,
           "resistance": 223.27999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-11",
@@ -3274,13 +3269,13 @@
           "high": 207.72000122070312,
           "low": 204.60000610351562,
           "close": 206.36000061035156,
-          "atr": 5.967612268728682,
-          "adx": 30.570566644230286,
-          "rsi": 49.92021418245596,
+          "atr": 5.967612268728678,
+          "adx": 30.57056664422971,
+          "rsi": 49.9202141824559,
           "support": 201.38999938964844,
           "resistance": 223.27999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-14",
@@ -3288,13 +3283,13 @@
           "high": 218.63999938964844,
           "low": 212.02000427246094,
           "close": 218.27999877929688,
-          "atr": 6.418497019483553,
-          "adx": 30.151574890053627,
-          "rsi": 60.58296113238005,
+          "atr": 6.41849701948355,
+          "adx": 30.15157489005308,
+          "rsi": 60.58296113238003,
           "support": 203.74000549316406,
           "resistance": 223.27999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-15",
@@ -3302,13 +3297,13 @@
           "high": 218.69000244140625,
           "low": 213.0399932861328,
           "close": 215.6699981689453,
-          "atr": 6.36360502918283,
-          "adx": 29.76763766297251,
-          "rsi": 57.68673986001432,
+          "atr": 6.363605029182828,
+          "adx": 29.767637662971996,
+          "rsi": 57.686739860014285,
           "support": 203.74000549316406,
           "resistance": 223.27999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-16",
@@ -3316,13 +3311,13 @@
           "high": 215.97999572753906,
           "low": 212.8800048828125,
           "close": 213.1999969482422,
-          "atr": 6.130489730293097,
-          "adx": 29.381947431115453,
-          "rsi": 55.00671869628165,
+          "atr": 6.130489730293094,
+          "adx": 29.38194743111496,
+          "rsi": 55.00671869628162,
           "support": 203.74000549316406,
           "resistance": 223.27999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-17",
@@ -3330,13 +3325,13 @@
           "high": 216.58999633789062,
           "low": 212.0800018310547,
           "close": 213.66000366210938,
-          "atr": 6.014740071474728,
-          "adx": 28.86991440217442,
-          "rsi": 55.42208727769636,
+          "atr": 6.014740071474726,
+          "adx": 28.869914402173947,
+          "rsi": 55.42208727769633,
           "support": 203.74000549316406,
           "resistance": 223.27999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-18",
@@ -3344,13 +3339,13 @@
           "high": 213.1199951171875,
           "low": 209.3300018310547,
           "close": 209.4499969482422,
-          "atr": 5.894401625730439,
-          "adx": 27.868367736486594,
-          "rsi": 50.799855150430794,
+          "atr": 5.894401625730438,
+          "adx": 27.868367736486146,
+          "rsi": 50.799855150430766,
           "support": 203.74000549316406,
           "resistance": 223.27999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-21",
@@ -3358,13 +3353,13 @@
           "high": 212.7100067138672,
           "low": 209.00999450683594,
           "close": 209.22000122070312,
-          "atr": 5.737659524394783,
-          "adx": 26.876869688504993,
-          "rsi": 50.55181198528991,
+          "atr": 5.737659524394782,
+          "adx": 26.876869688504566,
+          "rsi": 50.55181198528988,
           "support": 203.74000549316406,
           "resistance": 223.27999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-22",
@@ -3372,13 +3367,13 @@
           "high": 214.4199981689453,
           "low": 207.74000549316406,
           "close": 210.67999267578125,
-          "atr": 5.804969035208103,
-          "adx": 26.21024538212717,
-          "rsi": 52.14905336607184,
+          "atr": 5.804969035208101,
+          "adx": 26.210245382126768,
+          "rsi": 52.1490533660718,
           "support": 203.74000549316406,
           "resistance": 223.27999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-23",
@@ -3386,13 +3381,13 @@
           "high": 213.9499969482422,
           "low": 210.0800018310547,
           "close": 210.6199951171875,
-          "atr": 5.666756612492345,
-          "adx": 25.591237097633474,
-          "rsi": 52.074612029480356,
+          "atr": 5.666756612492343,
+          "adx": 25.591237097633098,
+          "rsi": 52.07461202948031,
           "support": 203.74000549316406,
           "resistance": 223.27999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-24",
@@ -3400,13 +3395,13 @@
           "high": 210.69000244140625,
           "low": 207.4600067138672,
           "close": 209.11000061035156,
-          "atr": 5.492702263567111,
-          "adx": 24.441739381530443,
-          "rsi": 50.13491247404576,
+          "atr": 5.492702263567109,
+          "adx": 24.441739381530088,
+          "rsi": 50.134912474045734,
           "support": 203.74000549316406,
           "resistance": 223.27999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-25",
@@ -3414,13 +3409,13 @@
           "high": 212.74000549316406,
           "low": 209.49000549316406,
           "close": 210.67999267578125,
-          "atr": 5.359652450656067,
-          "adx": 23.72687016183288,
-          "rsi": 52.13139700651018,
+          "atr": 5.359652450656065,
+          "adx": 23.72687016183254,
+          "rsi": 52.13139700651015,
           "support": 203.74000549316406,
           "resistance": 223.27999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-28",
@@ -3428,13 +3423,13 @@
           "high": 210.36000061035156,
           "low": 203.1699981689453,
           "close": 209.30999755859375,
-          "atr": 5.513248311811772,
-          "adx": 22.254152324823327,
-          "rsi": 50.241080275288446,
+          "atr": 5.51324831181177,
+          "adx": 22.254152324823014,
+          "rsi": 50.241080275288404,
           "support": 203.74000549316406,
           "resistance": 223.27999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-29",
@@ -3442,13 +3437,13 @@
           "high": 211.30999755859375,
           "low": 208.6199951171875,
           "close": 210.85000610351562,
-          "atr": 5.311587892497092,
-          "adx": 20.70828946471372,
-          "rsi": 52.333446779008334,
+          "atr": 5.31158789249709,
+          "adx": 20.70828946471343,
+          "rsi": 52.33344677900831,
           "support": 203.1699981689453,
           "resistance": 223.27999877929688,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-09-30",
@@ -3456,13 +3451,13 @@
           "high": 211.5500030517578,
           "low": 208.25,
           "close": 208.47999572753906,
-          "atr": 5.167903261015715,
-          "adx": 19.34422173931697,
-          "rsi": 48.92387774479532,
+          "atr": 5.167903261015712,
+          "adx": 19.34422173931671,
+          "rsi": 48.923877744795284,
           "support": 203.1699981689453,
           "resistance": 220.3300018310547,
           "trend": "LATERAL",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-01",
@@ -3470,13 +3465,13 @@
           "high": 214.72000122070312,
           "low": 209.10000610351562,
           "close": 210.7899932861328,
-          "atr": 5.244481991883454,
-          "adx": 18.463540648375105,
-          "rsi": 52.19318625833991,
+          "atr": 5.244481991883451,
+          "adx": 18.463540648374856,
+          "rsi": 52.193186258339885,
           "support": 203.1699981689453,
           "resistance": 220.3300018310547,
           "trend": "LATERAL",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-02",
@@ -3484,13 +3479,13 @@
           "high": 210.30999755859375,
           "low": 206.36000061035156,
           "close": 208.57000732421875,
-          "atr": 5.186304183590439,
-          "adx": 17.20346482349398,
-          "rsi": 48.950404906938005,
+          "atr": 5.186304183590437,
+          "adx": 17.203464823493753,
+          "rsi": 48.950404906937976,
           "support": 203.1699981689453,
           "resistance": 220.3300018310547,
           "trend": "LATERAL",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-05",
@@ -3498,13 +3493,13 @@
           "high": 211.02000427246094,
           "low": 206.4600067138672,
           "close": 207.74000549316406,
-          "atr": 5.141567996090676,
-          "adx": 16.060127066715047,
-          "rsi": 47.75574849449513,
+          "atr": 5.141567996090673,
+          "adx": 16.060127066714834,
+          "rsi": 47.7557484944951,
           "support": 203.1699981689453,
           "resistance": 220.3300018310547,
           "trend": "LATERAL",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-06",
@@ -3512,13 +3507,13 @@
           "high": 213.69000244140625,
           "low": 210.07000732421875,
           "close": 210.4600067138672,
-          "atr": 5.199312921244355,
-          "adx": 15.527916128922106,
-          "rsi": 51.89877400619387,
+          "atr": 5.199312921244354,
+          "adx": 15.527916128921907,
+          "rsi": 51.89877400619385,
           "support": 203.1699981689453,
           "resistance": 218.69000244140625,
           "trend": "LATERAL",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-07",
@@ -3526,13 +3521,13 @@
           "high": 211.5399932861328,
           "low": 208.1999969482422,
           "close": 210.1300048828125,
-          "atr": 5.0665045938619455,
-          "adx": 14.618248789694553,
-          "rsi": 51.36655367751767,
+          "atr": 5.066504593861945,
+          "adx": 14.618248789694364,
+          "rsi": 51.36655367751765,
           "support": 203.1699981689453,
           "resistance": 218.69000244140625,
           "trend": "LATERAL",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-08",
@@ -3540,13 +3535,13 @@
           "high": 213.30999755859375,
           "low": 205.91000366210938,
           "close": 212.39999389648438,
-          "atr": 5.233182401192119,
-          "adx": 13.858983536826276,
-          "rsi": 54.80025439824583,
+          "atr": 5.233182401192118,
+          "adx": 13.858983536826104,
+          "rsi": 54.80025439824581,
           "support": 203.1699981689453,
           "resistance": 218.69000244140625,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-09",
@@ -3554,13 +3549,13 @@
           "high": 215.67999267578125,
           "low": 213.22000122070312,
           "close": 214.77999877929688,
-          "atr": 5.093669285342458,
-          "adx": 13.092884528891137,
-          "rsi": 58.13752249517165,
+          "atr": 5.093669285342457,
+          "adx": 13.092884528890975,
+          "rsi": 58.13752249517164,
           "support": 203.1699981689453,
           "resistance": 218.69000244140625,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-12",
@@ -3568,13 +3563,13 @@
           "high": 221.22000122070312,
           "low": 215.6999969482422,
           "close": 217.85000610351562,
-          "atr": 5.189835939347015,
-          "adx": 13.399011625089216,
-          "rsi": 62.03175499199613,
+          "atr": 5.189835939347014,
+          "adx": 13.399011625089061,
+          "rsi": 62.03175499199612,
           "support": 203.1699981689453,
           "resistance": 218.69000244140625,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-13",
@@ -3582,13 +3577,13 @@
           "high": 222.2100067138672,
           "low": 218.0,
           "close": 219.75,
-          "atr": 5.130561987275911,
-          "adx": 13.84569531903078,
-          "rsi": 64.24837002270777,
+          "atr": 5.13056198727591,
+          "adx": 13.845695319030634,
+          "rsi": 64.24837002270776,
           "support": 203.1699981689453,
           "resistance": 221.22000122070312,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-14",
@@ -3596,13 +3591,13 @@
           "high": 221.7899932861328,
           "low": 218.4499969482422,
           "close": 220.49000549316406,
-          "atr": 5.002664440891247,
-          "adx": 14.260473034833662,
+          "atr": 5.002664440891246,
+          "adx": 14.260473034833522,
           "rsi": 65.10289847687432,
           "support": 203.1699981689453,
           "resistance": 222.2100067138672,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-15",
@@ -3610,13 +3605,13 @@
           "high": 227.4199981689453,
           "low": 222.67999267578125,
           "close": 225.0,
-          "atr": 5.14033074338339,
-          "adx": 15.527334997020986,
+          "atr": 5.140330743383389,
+          "adx": 15.52733499702085,
           "rsi": 69.83505378541665,
           "support": 203.1699981689453,
           "resistance": 222.2100067138672,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-16",
@@ -3625,12 +3620,12 @@
           "low": 221.86000061035156,
           "close": 224.2899932861328,
           "atr": 5.321735167126094,
-          "adx": 16.98857814996413,
+          "adx": 16.988578149964,
           "rsi": 68.26562070616815,
           "support": 203.1699981689453,
           "resistance": 227.4199981689453,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-19",
@@ -3639,12 +3634,12 @@
           "low": 222.30999755859375,
           "close": 226.02999877929688,
           "atr": 5.246611531792868,
-          "adx": 18.345446791982766,
-          "rsi": 70.04246067748478,
+          "adx": 18.345446791982635,
+          "rsi": 70.04246067748477,
           "support": 203.1699981689453,
           "resistance": 229.5399932861328,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-20",
@@ -3653,12 +3648,12 @@
           "low": 225.7899932861328,
           "close": 228.97999572753906,
           "atr": 5.101139759083891,
-          "adx": 19.934836293036806,
+          "adx": 19.934836293036682,
           "rsi": 72.82094697243625,
           "support": 203.1699981689453,
           "resistance": 229.5399932861328,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-21",
@@ -3667,12 +3662,12 @@
           "low": 229.6699981689453,
           "close": 232.72999572753906,
           "atr": 5.146773025803903,
-          "adx": 22.068262152517182,
+          "adx": 22.068262152517065,
           "rsi": 75.88304430290964,
           "support": 203.1699981689453,
           "resistance": 229.5399932861328,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-22",
@@ -3681,12 +3676,12 @@
           "low": 236.2899932861328,
           "close": 240.58999633789062,
           "atr": 5.516289761404963,
-          "adx": 24.75035943876743,
+          "adx": 24.750359438767322,
           "rsi": 80.77270617856351,
           "support": 203.1699981689453,
           "resistance": 234.72000122070312,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-23",
@@ -3695,12 +3690,12 @@
           "low": 237.57000732421875,
           "close": 238.13999938964844,
           "atr": 5.427268279424028,
-          "adx": 27.240878347428374,
+          "adx": 27.24087834742827,
           "rsi": 75.62571433940244,
           "support": 203.1699981689453,
           "resistance": 243.0500030517578,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-26",
@@ -3709,12 +3704,12 @@
           "low": 236.5800018310547,
           "close": 238.5500030517578,
           "atr": 5.39103470010412,
-          "adx": 29.254298418809615,
-          "rsi": 75.90245219565601,
+          "adx": 29.254298418809515,
+          "rsi": 75.902452195656,
           "support": 203.1699981689453,
           "resistance": 243.0500030517578,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-27",
@@ -3723,12 +3718,12 @@
           "low": 235.6999969482422,
           "close": 235.8000030517578,
           "atr": 5.305246681625701,
-          "adx": 30.85183592943094,
+          "adx": 30.851835929430848,
           "rsi": 70.14949838729092,
           "support": 205.91000366210938,
           "resistance": 243.0500030517578,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-28",
@@ -3737,12 +3732,12 @@
           "low": 234.55999755859375,
           "close": 236.92999267578125,
           "atr": 5.208443129241165,
-          "adx": 31.97724562390351,
-          "rsi": 71.11819084684728,
+          "adx": 31.97724562390342,
+          "rsi": 71.11819084684727,
           "support": 205.91000366210938,
           "resistance": 243.0500030517578,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-29",
@@ -3751,12 +3746,12 @@
           "low": 230.47999572753906,
           "close": 234.07000732421875,
           "atr": 5.2971255448840955,
-          "adx": 31.838785302804183,
-          "rsi": 65.33883166105039,
+          "adx": 31.838785302804098,
+          "rsi": 65.33883166105038,
           "support": 205.91000366210938,
           "resistance": 243.0500030517578,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-10-30",
@@ -3765,12 +3760,12 @@
           "low": 234.1699981689453,
           "close": 235.02000427246094,
           "atr": 5.273044538469383,
-          "adx": 32.199678986375595,
-          "rsi": 66.31796183572447,
+          "adx": 32.19967898637551,
+          "rsi": 66.31796183572446,
           "support": 205.91000366210938,
           "resistance": 243.0500030517578,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-02",
@@ -3779,12 +3774,12 @@
           "low": 233.17999267578125,
           "close": 233.6199951171875,
           "atr": 5.146398500007285,
-          "adx": 32.26210010184286,
-          "rsi": 63.472353100836465,
+          "adx": 32.26210010184278,
+          "rsi": 63.47235310083645,
           "support": 205.91000366210938,
           "resistance": 243.0500030517578,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-03",
@@ -3793,12 +3788,12 @@
           "low": 227.11000061035156,
           "close": 230.30999755859375,
           "atr": 5.24379821478076,
-          "adx": 30.84190063852342,
-          "rsi": 57.2209103446297,
+          "adx": 30.841900638523345,
+          "rsi": 57.22091034462969,
           "support": 205.91000366210938,
           "resistance": 243.0500030517578,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-04",
@@ -3807,12 +3802,12 @@
           "low": 238.07000732421875,
           "close": 240.0399932861328,
           "atr": 5.7749560519085845,
-          "adx": 30.973215303771127,
+          "adx": 30.97321530377106,
           "rsi": 67.3888227470494,
           "support": 205.91000366210938,
           "resistance": 243.0500030517578,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-05",
@@ -3821,12 +3816,12 @@
           "low": 241.3000030517578,
           "close": 243.52999877929688,
           "atr": 5.733173651158418,
-          "adx": 31.329075281698437,
+          "adx": 31.329075281698376,
           "rsi": 70.13113625929009,
           "support": 205.91000366210938,
           "resistance": 243.0500030517578,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-06",
@@ -3835,12 +3830,12 @@
           "low": 232.63999938964844,
           "close": 233.4499969482422,
           "atr": 6.1015183467648475,
-          "adx": 30.023882834773673,
+          "adx": 30.023882834773616,
           "rsi": 55.59084553318678,
           "support": 213.22000122070312,
           "resistance": 245.22999572753906,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-09",
@@ -3849,12 +3844,12 @@
           "low": 236.75,
           "close": 237.4199981689453,
           "atr": 6.06712492027997,
-          "adx": 29.16059265859932,
-          "rsi": 59.18043893204723,
+          "adx": 29.160592658599267,
+          "rsi": 59.18043893204721,
           "support": 215.6999969482422,
           "resistance": 245.22999572753906,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-10",
@@ -3863,12 +3858,12 @@
           "low": 231.7899932861328,
           "close": 233.74000549316406,
           "atr": 6.035902060460865,
-          "adx": 27.554357395288125,
+          "adx": 27.554357395288076,
           "rsi": 54.761772218798576,
           "support": 218.0,
           "resistance": 245.22999572753906,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-11",
@@ -3877,12 +3872,12 @@
           "low": 232.8699951171875,
           "close": 234.10000610351562,
           "atr": 5.754052741619352,
-          "adx": 26.062853222213445,
-          "rsi": 55.114838966548426,
+          "adx": 26.0628532222134,
+          "rsi": 55.11483896654841,
           "support": 218.4499969482422,
           "resistance": 245.22999572753906,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-12",
@@ -3891,12 +3886,12 @@
           "low": 230.60000610351562,
           "close": 234.05999755859375,
           "atr": 5.721619531001452,
-          "adx": 24.310246320400044,
-          "rsi": 55.063405179518575,
+          "adx": 24.310246320400005,
+          "rsi": 55.06340517951857,
           "support": 221.86000061035156,
           "resistance": 245.22999572753906,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-13",
@@ -3905,12 +3900,12 @@
           "low": 234.61000061035156,
           "close": 234.89999389648438,
           "atr": 5.515075409576683,
-          "adx": 22.838691880573116,
-          "rsi": 55.99198880513313,
+          "adx": 22.838691880573077,
+          "rsi": 55.99198880513312,
           "support": 221.86000061035156,
           "resistance": 245.22999572753906,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-16",
@@ -3919,12 +3914,12 @@
           "low": 233.2100067138672,
           "close": 233.8300018310547,
           "atr": 5.338997722676117,
-          "adx": 21.230421132379583,
+          "adx": 21.230421132379544,
           "rsi": 54.448530601596424,
           "support": 222.30999755859375,
           "resistance": 245.22999572753906,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-17",
@@ -3933,12 +3928,12 @@
           "low": 220.9600067138672,
           "close": 222.50999450683594,
           "atr": 5.876926107998359,
-          "adx": 21.37669191209136,
+          "adx": 21.376691912091324,
           "rsi": 41.43518198347405,
           "support": 225.7899932861328,
           "resistance": 245.22999572753906,
           "trend": "UP",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-18",
@@ -3947,12 +3942,12 @@
           "low": 210.1999969482422,
           "close": 210.75999450683594,
           "atr": 6.336431211612315,
-          "adx": 22.51004002255716,
+          "adx": 22.510040022557128,
           "rsi": 32.699134273489776,
           "support": 220.9600067138672,
           "resistance": 245.22999572753906,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-19",
@@ -3961,12 +3956,12 @@
           "low": 203.0399932861328,
           "close": 203.22999572753906,
           "atr": 6.435257640833087,
-          "adx": 24.079684459149522,
+          "adx": 24.079684459149494,
           "rsi": 28.5455261393611,
           "support": 210.1999969482422,
           "resistance": 245.22999572753906,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-20",
@@ -3975,12 +3970,12 @@
           "low": 198.4499969482422,
           "close": 198.92999267578125,
           "atr": 6.34416807092425,
-          "adx": 25.829793475633238,
+          "adx": 25.82979347563321,
           "rsi": 26.47719627432636,
           "support": 203.0399932861328,
           "resistance": 245.22999572753906,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-23",
@@ -3989,12 +3984,12 @@
           "low": 200.83999633789062,
           "close": 203.39999389648438,
           "atr": 6.286014211435799,
-          "adx": 27.30098996131923,
+          "adx": 27.300989961319207,
           "rsi": 31.993588890872743,
           "support": 198.4499969482422,
           "resistance": 245.22999572753906,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-24",
@@ -4003,12 +3998,12 @@
           "low": 203.3000030517578,
           "close": 208.75,
           "atr": 6.265584624904671,
-          "adx": 27.812983455470807,
+          "adx": 27.812983455470782,
           "rsi": 37.99043762069479,
           "support": 198.4499969482422,
           "resistance": 245.22999572753906,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-25",
@@ -4017,12 +4012,12 @@
           "low": 207.0800018310547,
           "close": 209.3699951171875,
           "atr": 6.161614120168176,
-          "adx": 27.85670173068254,
+          "adx": 27.856701730682516,
           "rsi": 38.66542749073357,
           "support": 198.4499969482422,
           "resistance": 245.22999572753906,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-27",
@@ -4031,12 +4026,12 @@
           "low": 211.44000244140625,
           "close": 213.64999389648438,
           "atr": 6.070070603214199,
-          "adx": 27.509800969860468,
+          "adx": 27.509800969860443,
           "rsi": 43.25728849243204,
           "support": 198.4499969482422,
           "resistance": 245.22999572753906,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-11-30",
@@ -4045,12 +4040,12 @@
           "low": 207.0,
           "close": 207.13999938964844,
           "atr": 6.11149369559064,
-          "adx": 27.621289238029743,
+          "adx": 27.62128923802972,
           "rsi": 38.53201672865885,
           "support": 198.4499969482422,
           "resistance": 245.22999572753906,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-01",
@@ -4059,12 +4054,12 @@
           "low": 204.69000244140625,
           "close": 205.5399932861328,
           "atr": 5.862100939990415,
-          "adx": 27.939140794073897,
+          "adx": 27.939140794073875,
           "rsi": 37.44924655696782,
           "support": 198.4499969482422,
           "resistance": 245.22999572753906,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-02",
@@ -4073,12 +4068,12 @@
           "low": 203.61000061035156,
           "close": 205.44000244140625,
           "atr": 5.6383791391010325,
-          "adx": 28.33548122176298,
+          "adx": 28.335481221762958,
           "rsi": 37.37855617208467,
           "support": 198.4499969482422,
           "resistance": 245.22999572753906,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-03",
@@ -4087,12 +4082,12 @@
           "low": 199.75,
           "close": 202.1999969482422,
           "atr": 5.64206651783712,
-          "adx": 29.05653972778973,
+          "adx": 29.05653972778971,
           "rsi": 35.06858930702052,
           "support": 198.4499969482422,
           "resistance": 245.22999572753906,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-04",
@@ -4101,12 +4096,12 @@
           "low": 203.58999633789062,
           "close": 204.4600067138672,
           "atr": 5.626919476175205,
-          "adx": 28.843069383712894,
+          "adx": 28.843069383712873,
           "rsi": 37.94917019412521,
           "support": 198.4499969482422,
           "resistance": 245.22999572753906,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-07",
@@ -4115,12 +4110,12 @@
           "low": 204.7899932861328,
           "close": 205.38999938964844,
           "atr": 5.568567910633673,
-          "adx": 28.35426600160417,
+          "adx": 28.35426600160415,
           "rsi": 39.14555648416475,
           "support": 198.4499969482422,
           "resistance": 239.07000732421875,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-08",
@@ -4129,12 +4124,12 @@
           "low": 206.47000122070312,
           "close": 209.07000732421875,
           "atr": 5.5122415441096155,
-          "adx": 27.737298256251126,
+          "adx": 27.737298256251105,
           "rsi": 43.76593172500527,
           "support": 198.4499969482422,
           "resistance": 239.07000732421875,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-09",
@@ -4143,12 +4138,12 @@
           "low": 206.3000030517578,
           "close": 207.5,
           "atr": 5.450652426422098,
-          "adx": 27.017604292120218,
+          "adx": 27.017604292120193,
           "rsi": 42.29067640089793,
           "support": 198.4499969482422,
           "resistance": 236.88999938964844,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-10",
@@ -4157,12 +4152,12 @@
           "low": 199.02999877929688,
           "close": 199.27999877929688,
           "atr": 5.666320197442171,
-          "adx": 27.213773019043824,
+          "adx": 27.2137730190438,
           "rsi": 35.536654833423,
           "support": 198.4499969482422,
           "resistance": 236.88999938964844,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-11",
@@ -4171,12 +4166,12 @@
           "low": 195.6699981689453,
           "close": 196.42999267578125,
           "atr": 5.519440226935699,
-          "adx": 27.73792986854061,
+          "adx": 27.737929868540586,
           "rsi": 33.53680194633074,
           "support": 198.4499969482422,
           "resistance": 236.88999938964844,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-14",
@@ -4185,12 +4180,12 @@
           "low": 195.80999755859375,
           "close": 196.0500030517578,
           "atr": 5.342337963934711,
-          "adx": 28.01311641129431,
+          "adx": 28.013116411294288,
           "rsi": 33.2679837779893,
           "support": 195.6699981689453,
           "resistance": 236.88999938964844,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-15",
@@ -4199,12 +4194,12 @@
           "low": 194.99000549316406,
           "close": 195.32000732421875,
           "atr": 5.180742525871852,
-          "adx": 28.35914458153273,
+          "adx": 28.359144581532714,
           "rsi": 32.725291356299735,
           "support": 195.6699981689453,
           "resistance": 236.25999450683594,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-16",
@@ -4213,12 +4208,12 @@
           "low": 190.44000244140625,
           "close": 193.1699981689453,
           "atr": 5.159261265653327,
-          "adx": 29.15833810638091,
+          "adx": 29.1583381063809,
           "rsi": 31.115362040012954,
           "support": 194.99000549316406,
           "resistance": 227.9600067138672,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
         },
         {
           "session_date": "2026-12-17",
@@ -4227,18 +4222,46 @@
           "low": 193.1300048828125,
           "close": 196.02999877929688,
           "atr": 5.037170957266817,
-          "adx": 29.282990962916188,
+          "adx": 29.282990962916177,
           "rsi": 35.65038743552887,
           "support": 190.44000244140625,
           "resistance": 218.11000061035156,
           "trend": "DOWN",
-          "market_regime": "RISK_OFF"
+          "market_regime": "MIXED"
+        },
+        {
+          "session_date": "2026-12-18",
+          "open": 198.25999450683594,
+          "high": 200.3300018310547,
+          "low": 197.05999755859375,
+          "close": 199.82000732421875,
+          "atr": 4.984516106873317,
+          "adx": 28.631862851562456,
+          "rsi": 41.177049319862036,
+          "support": 190.44000244140625,
+          "resistance": 214.25,
+          "trend": "DOWN",
+          "market_regime": "MIXED"
+        },
+        {
+          "session_date": "2026-12-21",
+          "open": 202.85000610351562,
+          "high": 203.5500030517578,
+          "low": 200.85000610351562,
+          "close": 201.14999389648438,
+          "atr": 4.8949075083494415,
+          "adx": 27.422151962151265,
+          "rsi": 43.02624781770492,
+          "support": 190.44000244140625,
+          "resistance": 214.25,
+          "trend": "DOWN",
+          "market_regime": "MIXED"
         }
       ],
       "signal_history": [
         {
           "ticker": "SAP",
-          "session_date": "2026-07-15",
+          "session_date": "2026-07-17",
           "direction": "neutral",
           "outcome_status": "pending",
           "realized_return_pct": 0.0,
@@ -4265,7 +4288,7 @@
     "signals": [
       {
         "ticker": "NFLX",
-        "session_date": "2026-07-15",
+        "session_date": "2026-07-17",
         "direction": "neutral",
         "outcome_status": "pending",
         "realized_return_pct": 0.0,
@@ -4273,7 +4296,7 @@
       },
       {
         "ticker": "SAP",
-        "session_date": "2026-07-15",
+        "session_date": "2026-07-17",
         "direction": "neutral",
         "outcome_status": "pending",
         "realized_return_pct": 0.0,
@@ -4293,7 +4316,7 @@
     "show_only_actionable": false,
     "risk_budget_pct": 0.01,
     "max_add_fraction": 0.25,
-    "created_at": "2026-12-19T02:29:09Z",
-    "updated_at": "2026-12-19T02:29:09Z"
+    "created_at": "2026-12-22T04:03:55Z",
+    "updated_at": "2026-12-22T04:03:55Z"
   }
 }
